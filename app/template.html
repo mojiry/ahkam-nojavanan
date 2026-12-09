@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<!--__HEAD__-->
+<style>
+:root { --acc: #0f6e6a; --acc-soft: #dcefed; --acc-dk: #4fc4b9; --acc-soft-dk: #16312f; }
+:root[data-g="female"] { --acc: #8a3c7c; --acc-soft: #f4e3f0; --acc-dk: #e08ad0; --acc-soft-dk: #38203a; }
+:root { --vid: #d9480f; --vid-soft: #fff0e6;
+  --bg: #f5f6f8; --surface: #ffffff; --surface-2: #eef1f4; --text: #1d2430; --muted: #5d6675;
+  --border: #e1e5eb; --accent: var(--acc); --accent-soft: var(--acc-soft); --on-accent: #ffffff;
+  --ok: #1f8a4c; --ok-soft: #e3f4ea; --bad: #c2362f; --bad-soft: #fbe7e5; --gold: #e0a100; --gold-soft: #fff4d6;
+  --ess: #c2362f; --ess-soft: #fbe7e5; --imp: #b86a00; --imp-soft: #fdf0dc; --use: #2f6db5; --use-soft: #e4eefa;
+  --mark: #ffe58a; --shadow: 0 1px 2px rgba(20,30,50,.06), 0 4px 14px rgba(20,30,50,.06); --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --vid: #ff8a4c; --vid-soft: #3a2418;
+    --bg: #12161c; --surface: #1b2129; --surface-2: #252c36; --text: #e8ebf0; --muted: #9aa4b2;
+    --border: #2e3641; --accent: var(--acc-dk); --accent-soft: var(--acc-soft-dk); --on-accent: #0e1217;
+    --ok: #4cc98a; --ok-soft: #173326; --bad: #ff7a70; --bad-soft: #3a1d1b; --gold: #ffc940; --gold-soft: #3a2f12;
+    --ess: #ff7a70; --ess-soft: #3a1d1b; --imp: #f2b45a; --imp-soft: #3a2c15; --use: #7fb1f0; --use-soft: #1b2b40;
+    --mark: #6b5a12; --shadow: none;
+  }
+}
+:root[data-theme="dark"] { --vid: #ff8a4c; --vid-soft: #3a2418;
+  --bg: #12161c; --surface: #1b2129; --surface-2: #252c36; --text: #e8ebf0; --muted: #9aa4b2;
+  --border: #2e3641; --accent: var(--acc-dk); --accent-soft: var(--acc-soft-dk); --on-accent: #0e1217;
+  --ok: #4cc98a; --ok-soft: #173326; --bad: #ff7a70; --bad-soft: #3a1d1b; --gold: #ffc940; --gold-soft: #3a2f12;
+  --ess: #ff7a70; --ess-soft: #3a1d1b; --imp: #f2b45a; --imp-soft: #3a2c15; --use: #7fb1f0; --use-soft: #1b2b40;
+  --mark: #6b5a12; --shadow: none;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: "Vazirmatn", "Vazir", "IRANSans", "Segoe UI", Tahoma, sans-serif;
+  font-size: 16px; line-height: 1.9; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--accent); }
+mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+main.wrap { padding-bottom: 96px; }
+
+/* سربرگ */
+header.top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--border); }
+header.top .wrap { display: flex; align-items: center; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+.brand { flex: 1; min-width: 0; line-height: 1.5; }
+.brand b { display: block; font-size: 16px; }
+.brand small { color: var(--muted); font-size: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 700;
+  background: var(--gold-soft); color: var(--gold); white-space: nowrap; }
+.pill.fire { background: var(--bad-soft); color: var(--bad); }
+.icon-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; width: 36px; height: 34px; flex: none; }
+
+/* نوار پایین */
+nav.tabs { position: fixed; bottom: 0; inset-inline: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom); }
+nav.tabs .wrap { display: grid; grid-template-columns: repeat(6, 1fr); }
+nav.tabs button { border: 0; background: none; padding: 8px 0 6px; display: grid; justify-items: center; gap: 0; font-size: 11.5px; white-space: nowrap; color: var(--muted); line-height: 1.5; }
+nav.tabs button .ic { font-size: 20px; line-height: 1.2; }
+nav.tabs button[aria-current="page"] { color: var(--accent); font-weight: 700; }
+
+/* عمومی */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.section-title { font-size: 14px; color: var(--muted); margin: 22px 4px 10px; font-weight: 700; }
+.bar { height: 7px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .5s ease; }
+.chip { font-size: 12px; padding: 2px 10px; border-radius: 99px; white-space: nowrap; background: var(--surface-2); color: var(--muted); }
+.primary { display: block; width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 12px; background: var(--accent);
+  color: var(--on-accent); font-weight: 700; font-size: 16px; }
+.primary:disabled { opacity: .45; cursor: not-allowed; }
+.ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; }
+.hint { text-align: center; color: var(--muted); font-size: 13px; margin-top: 8px; }
+.seg { display: flex; background: var(--surface-2); border-radius: 12px; padding: 4px; gap: 4px; margin-top: 14px; }
+.seg button { flex: 1; border: 0; background: none; padding: 6px; border-radius: 9px; font-size: 14px; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 700; box-shadow: var(--shadow); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chips button { border: 1px solid var(--border); background: var(--surface); border-radius: 99px; padding: 2px 12px; font-size: 13px; }
+.chips button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 700; }
+
+/* خانه */
+.hero { padding: 18px; margin-top: 14px; display: flex; gap: 16px; align-items: center; }
+.ring { --p: 0; width: 86px; height: 86px; border-radius: 50%; flex: none; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--surface-2) 0);
+  display: grid; place-items: center; }
+.ring span { width: 68px; height: 68px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-weight: 800; font-size: 18px; }
+.hero h1 { font-size: 17px; margin: 0 0 2px; }
+.hero p { margin: 0; color: var(--muted); font-size: 14px; }
+.hero .motto { color: var(--accent); font-weight: 700; margin-top: 4px; }
+.continue { padding: 14px 16px; margin-top: 12px; display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; border: 1px solid var(--accent); background: var(--accent-soft); }
+.continue b { color: var(--accent); }
+.lessons { display: grid; gap: 10px; }
+.lesson { width: 100%; text-align: right; padding: 14px 16px; display: flex; gap: 14px; align-items: center; }
+.lesson:disabled { cursor: not-allowed; opacity: .55; }
+.num { width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+.lesson.passed .num { background: var(--ok-soft); color: var(--ok); }
+.lesson .info { flex: 1; min-width: 0; }
+.lesson .info b { display: block; }
+.lesson .info small { color: var(--muted); }
+.stars { color: var(--gold); letter-spacing: 1px; font-size: 15px; white-space: nowrap; }
+.stars .off { color: var(--border); }
+
+/* کارت مسئله */
+.lesson-head { padding: 16px 18px; margin-top: 14px; }
+.lesson-head h2 { margin: 0; font-size: 18px; }
+.lesson-head p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.items { display: grid; gap: 12px; margin-top: 12px; }
+.item { padding: 16px 18px; }
+.item.read { border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
+.item-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+.lvl { font-size: 12px; padding: 1px 10px; border-radius: 99px; font-weight: 700; }
+.lvl.e { background: var(--ess-soft); color: var(--ess); }
+.lvl.i { background: var(--imp-soft); color: var(--imp); }
+.lvl.u { background: var(--use-soft); color: var(--use); }
+.kind { font-size: 12px; color: var(--muted); }
+.item h3 { margin: 2px 0 2px; font-size: 16px; }
+.crumb { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.ruling { margin: 0; white-space: pre-line; }
+.qa dt { font-weight: 700; color: var(--accent); margin-top: 4px; }
+.qa dd { margin: 0 0 6px; white-space: pre-line; }
+.item-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 13px; }
+.read-btn { border: 1px solid var(--border); background: var(--surface-2); border-radius: 10px; padding: 4px 14px; }
+.read-btn[aria-pressed="true"] { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+
+/* آزمون */
+.quiz { padding: 18px; margin-top: 14px; }
+.quiz .meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 13px; }
+.quiz .q { font-size: 17px; font-weight: 700; margin: 14px 0 12px; line-height: 1.9; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: right; padding: 11px 14px; border: 1px solid var(--border); background: var(--surface); border-radius: 12px; line-height: 1.8; }
+.opt:not(:disabled):hover { border-color: var(--accent); }
+.opt.right { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.opt.shake { animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+.explain { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); font-size: 15px; }
+.explain .head { font-weight: 700; margin-bottom: 4px; }
+.explain .head.ok { color: var(--ok); } .explain .head.bad { color: var(--bad); }
+.explain .src { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.explain blockquote { margin: 4px 0 0; white-space: pre-line; }
+.combo { color: var(--gold); font-weight: 800; }
+
+.result { text-align: center; padding: 24px 18px; margin-top: 14px; }
+.result .big { font-size: 46px; font-weight: 900; line-height: 1.3; }
+.result.pass .big { color: var(--ok); } .result.fail .big { color: var(--bad); }
+.result .stars-big { font-size: 40px; letter-spacing: 6px; margin: 6px 0; }
+.result .stars-big span { display: inline-block; color: var(--border); }
+.result .stars-big span.on { color: var(--gold); animation: pop .5s both; }
+@keyframes pop { 0% { transform: scale(0) rotate(-60deg); } 70% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.result .msg { font-size: 18px; font-weight: 800; margin: 8px 0 2px; }
+.result .sub { color: var(--muted); margin: 0; }
+.gain { display: inline-block; margin-top: 10px; padding: 4px 14px; border-radius: 99px; background: var(--gold-soft); color: var(--gold); font-weight: 800; }
+
+/* فهرست و جستجو */
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 12px; font-size: 14px; }
+.crumbs button { border: 0; background: none; color: var(--accent); padding: 0; }
+.crumbs span { color: var(--muted); }
+.list { margin-top: 10px; overflow: hidden; }
+.list > button { display: flex; width: 100%; text-align: right; gap: 10px; align-items: center; padding: 12px 14px; border: 0; background: none;
+  border-bottom: 1px solid var(--border); }
+.list > button:last-child { border-bottom: 0; }
+.kidrow { display: flex; border-bottom: 1px solid var(--border); }
+.kidrow:last-child { border-bottom: 0; }
+.kidrow > button[data-kid] { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 0; background: none; text-align: right; }
+.kidrow .readall { border: 0; border-inline-start: 1px solid var(--border); background: none; padding: 0 12px; color: var(--accent); font-size: 13px; white-space: nowrap; cursor: pointer; }
+.readall-big { width: 100%; margin-top: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; text-align: right; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.readall-big small { display: block; font-weight: 400; color: var(--muted); }
+.list .grow { flex: 1; min-width: 0; }
+.list .grow small { display: block; color: var(--muted); font-size: 12px; }
+.list .chev { color: var(--muted); }
+.list .count { font-size: 12px; color: var(--muted); }
+.searchbox { position: relative; margin-top: 14px; }
+.searchbox input { width: 100%; padding: 12px 44px 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 16px; }
+.searchbox input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.searchbox .ic { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.list > button.res, .res { padding: 12px 14px; display: block; width: 100%; text-align: right; border: 0; border-bottom: 1px solid var(--border); background: none; }
+.res:last-child { border-bottom: 0; }
+.res b { display: block; }
+.res .snip { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.res .meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.stat { color: var(--muted); font-size: 13px; margin: 10px 4px 0; }
+
+/* امتیازها */
+.score-hero { padding: 18px; margin-top: 14px; text-align: center; }
+.score-hero .pts { font-size: 40px; font-weight: 900; color: var(--gold); line-height: 1.3; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.grid3 .card { padding: 12px 8px; text-align: center; }
+.grid3 b { display: block; font-size: 20px; }
+.grid3 small { color: var(--muted); font-size: 12px; }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.badge { padding: 14px 10px 12px; text-align: center; }
+.badge .bring { --p: 0; width: 74px; height: 74px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--gold) calc(var(--p) * 1%), var(--surface-2) 0); }
+.badge .bring > span { width: 62px; height: 62px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-size: 30px; }
+.badge .bring.max { background: conic-gradient(var(--gold) 100%, var(--gold) 0); box-shadow: 0 0 0 3px var(--gold-soft); }
+.badge b { display: block; font-size: 14px; }
+.badge .tier { display: inline-block; font-size: 11px; padding: 0 8px; border-radius: 99px; background: var(--gold-soft); color: var(--gold); font-weight: 800; margin: 2px 0; }
+.badge .tier.none { background: var(--surface-2); color: var(--muted); }
+.badge small { color: var(--muted); font-size: 12px; line-height: 1.6; display: block; }
+.badge-detail { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+/* پنجره جزئیات (وسط صفحه، با ورق زدن) */
+.sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgba(10,14,20,.5); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.sheet { width: 100%; max-width: 720px; max-height: 88vh; display: flex; flex-direction: column; background: var(--bg); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.sheet-top { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.sheet-top .grow { flex: 1; font-size: 13px; color: var(--muted); }
+.sheet-body { overflow: auto; padding: 12px; touch-action: pan-y; }
+.sheet-body .item { box-shadow: none; }
+.sheet-nav { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--surface); }
+.sheet-nav button { flex: 1; padding: 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-weight: 700; }
+.sheet-nav button:disabled { opacity: .35; cursor: default; }
+.slide-next { animation: slideNext .22s ease-out; } .slide-prev { animation: slidePrev .22s ease-out; }
+@keyframes slideNext { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+@keyframes slidePrev { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+.bm-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 4px 10px; }
+.bm-btn[aria-pressed="true"] { background: var(--gold-soft); color: var(--gold); border-color: transparent; font-weight: 700; }
+.foot-btns { display: flex; gap: 6px; }
+.flag { font-size: 12px; }
+
+/* خوش‌آمد */
+.welcome { max-width: 420px; padding: 26px 22px; text-align: center; }
+.welcome .wave { font-size: 46px; line-height: 1.3; }
+.welcome h2 { margin: 6px 0 4px; }
+.welcome p { color: var(--muted); margin: 0 0 14px; }
+.welcome input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 17px; text-align: center; }
+.welcome input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.name-row { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 4px; }
+.name-row button { border: 0; background: none; color: var(--accent); font-size: 13px; }
+
+/* تشویق */
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+.toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 70; background: var(--surface); border: 1px solid var(--border);
+  box-shadow: 0 8px 30px rgba(0,0,0,.18); border-radius: 14px; padding: 10px 16px; display: flex; gap: 10px; align-items: center;
+  animation: toast 3.2s both; max-width: calc(100% - 32px); }
+.toast .ti { font-size: 26px; }
+.toast small { display: block; color: var(--muted); }
+@keyframes toast { 0% { opacity: 0; transform: translate(-50%, -20px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -10px); } }
+.float { position: fixed; z-index: 65; color: var(--gold); font-weight: 900; font-size: 18px; pointer-events: none; animation: floatUp 1s ease-out both; }
+@keyframes floatUp { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-50px); } }
+/* ویدئوها */
+/* ویدئوها: کادر و رنگ جدا از متن، دکمه پخش بزرگ، و «دیدم» */
+.vids { display: grid; gap: 8px; margin-top: 12px; }
+.vlink { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; border: 2px solid var(--vid); background: var(--vid-soft); }
+.vlink > a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.vlink .pl { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--vid); color: #fff; display: grid; place-items: center;
+  font-size: 18px; padding-inline-start: 3px; box-shadow: 0 3px 10px color-mix(in srgb, var(--vid) 45%, transparent); transition: transform .15s; }
+.vlink > a:hover .pl { transform: scale(1.1); }
+.vlink small { display: block; color: var(--vid); font-weight: 800; font-size: 11.5px; }
+.vlink b { display: block; font-size: 14px; font-weight: 700; line-height: 1.6; }
+.vlink.seen { border-style: dashed; }
+.seen-btn { flex: none; border: 1.5px solid var(--vid); background: var(--surface); color: var(--vid); border-radius: 99px; padding: 3px 12px; font-size: 13px; font-weight: 700; }
+.seen-btn[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #fff; }
+.seen-btn.nudge { animation: nudge 1s ease-in-out 3; }
+@keyframes nudge { 50% { transform: scale(1.15); box-shadow: 0 0 0 6px var(--vid-soft); } }
+.vcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+.vcard { display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; border: 2px solid var(--vid); background: var(--surface); }
+.vcard.seen { border-color: var(--ok); }
+.vcard > a { display: block; flex: 1; text-decoration: none; color: inherit; }
+.vcard .th { position: relative; aspect-ratio: 16/9; background: var(--vid-soft); display: flex; align-items: center; justify-content: center; font-size: 30px; }
+.vcard .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vcard .th .play { position: relative; z-index: 1; width: 58px; height: 58px; border-radius: 50%; background: var(--vid); color: #fff; font-size: 24px;
+  display: grid; place-items: center; padding-inline-start: 4px; box-shadow: 0 4px 14px rgba(0,0,0,.35); border: 3px solid #fff; transition: transform .15s; }
+.vcard > a:hover .play { transform: scale(1.1); }
+.vcard .th .ok { position: absolute; top: 6px; inset-inline-start: 6px; z-index: 1; background: var(--ok); color: #fff; border-radius: 99px; padding: 0 8px; font-size: 12px; font-weight: 800; }
+.vcard span.t { display: block; padding: 7px 9px 4px; font-size: 13.5px; line-height: 1.6; font-weight: 700; }
+.vcard .vfoot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 9px 9px; }
+.vcard .vfoot small { color: var(--muted); font-size: 11.5px; }
+.vhead { display: flex; align-items: center; gap: 14px; padding: 14px 16px; margin-top: 14px; }
+.vhead .ring { --accent: var(--vid); }
+.vhead h2 { margin: 0 0 4px; font-size: 19px; }
+.vhead p { margin: 0; color: var(--muted); font-size: 13.5px; }
+/* مرور هوشمند */
+.review-card { padding: 14px 16px; margin-top: 12px; display: flex; align-items: center; gap: 12px; }
+.review-card .ic { font-size: 28px; }
+.review-card b { display: block; }
+.review-card small { color: var(--muted); }
+.review-card button { margin-inline-start: auto; }
+.boxes { display: flex; gap: 4px; margin-top: 6px; }
+.boxes i { flex: 1; height: 6px; border-radius: 3px; background: var(--border); }
+.boxes i.on { background: var(--accent); }
+.small-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #fff; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.small-btn.ghost { background: transparent; color: var(--accent); }
+/* گواهی */
+.cert { position: relative; margin-top: 14px; padding: 34px 26px; text-align: center; background: #fffdf6; color: #2b2b2b; border-radius: 10px;
+  border: 10px double #c9a227; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.cert .seal { font-size: 46px; }
+.cert h2 { margin: 4px 0 2px; font-size: 26px; color: #8a6d12; letter-spacing: 0; }
+.cert .who { font-size: 28px; font-weight: 800; margin: 16px 0 8px; color: var(--acc); border-bottom: 2px dotted #c9a227; display: inline-block; padding: 0 18px 4px; }
+.cert p { line-height: 2.1; margin: 8px 0; }
+.cert table { margin: 12px auto 0; border-collapse: collapse; font-size: 14px; }
+.cert td { padding: 3px 12px; border-bottom: 1px solid #eee3bd; text-align: right; }
+.cert .foot { display: flex; justify-content: space-between; margin-top: 22px; font-size: 13px; color: #6b6b6b; }
+.cert .note { font-size: 11.5px; color: #8a8a8a; margin-top: 14px; }
+.cert-locked { padding: 16px; margin-top: 12px; display: flex; gap: 12px; align-items: center; }
+.cert-locked .ic { font-size: 30px; filter: grayscale(1); opacity: .5; }
+/* درباره */
+.about { padding: 20px 18px; margin-top: 14px; line-height: 2; }
+.about h2 { margin: 0 0 6px; }
+.about h3 { margin: 16px 0 4px; font-size: 15px; color: var(--accent); }
+.about .credit { text-align: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-weight: 700; }
+.about .credit small { display: block; font-weight: 400; color: var(--muted); font-size: 15px; }
+@media print {
+  header.top, nav.tabs, .no-print, #fx { display: none !important; }
+  body { background: #fff !important; padding: 0 !important; }
+  .cert { box-shadow: none; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+footer.src { margin-top: 26px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.8; }
+footer.src label { display: inline-flex; gap: 6px; align-items: center; margin-top: 6px; }
+/* تصویر شخصیت (اسپرایت) */
+.spr { display: inline-block; flex: none; background-repeat: no-repeat; vertical-align: middle; background-color: #fff; border-radius: 14px; }
+.hero .spr { margin-inline-start: auto; }
+.lesson .spr { border-radius: 12px; }
+.lesson-head .spr { float: left; margin: -4px 0 4px 8px; }
+.quiz .spr.think { float: left; margin: 0 0 4px 8px; }
+.result .spr, .cert .spr, .welcome .spr, .about .spr { display: block; margin: 0 auto 6px; }
+header.top .spr { border-radius: 50%; }
+/* صفحه شروع */
+.splash { position: fixed; inset: 0; z-index: 45; display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+  background: radial-gradient(circle at 50% 20%, var(--accent-soft), var(--bg) 70%); animation: spIn .35s ease-out both; }
+.splash.out { animation: spOut .28s ease-in both; }
+@keyframes spIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes spOut { to { opacity: 0; transform: scale(1.04); } }
+.splash-card { width: 100%; max-width: 420px; padding: 24px 20px 20px; text-align: center; animation: spCard .45s ease-out both; }
+@keyframes spCard { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+.splash-card .spr { display: block; margin: 0 auto 4px; }
+.splash-card .wave { font-size: 46px; line-height: 1.3; }
+.splash-card h2 { margin: 4px 0 12px; font-size: 22px; }
+.sp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sp-stats > div { background: var(--surface-2); border-radius: 12px; padding: 8px 4px; }
+.sp-stats b { display: block; font-size: 19px; }
+.sp-stats small { color: var(--muted); font-size: 12px; }
+.sp-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 4px; }
+.sp-b { --p: 0; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; animation: pop .45s both;
+  background: conic-gradient(var(--gold) calc(var(--p) * 1%), var(--surface-2) 0); }
+.sp-b i { width: 34px; height: 34px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-style: normal; font-size: 18px; }
+.sp-b.max { background: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.sp-msg { margin: 12px 0 4px; font-size: 16px; line-height: 1.9; }
+.sp-hint { margin: 4px 0; font-size: 13.5px; color: var(--muted); }
+.sp-ask { margin: 14px 0 10px; font-weight: 800; font-size: 17px; color: var(--accent); }
+.splash-card .primary { width: 100%; font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .splash, .splash.out, .splash-card, .sp-b { animation: none; } }
+/* واژه‌نامه */
+.term { text-decoration: underline dotted var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 5px; cursor: help; border-radius: 4px; }
+.term:hover, .term.on { background: var(--accent-soft); }
+#gpop { position: fixed; z-index: 55; max-width: min(340px, calc(100vw - 24px)); background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.22); padding: 12px 14px; font-size: 14.5px; line-height: 1.9; text-align: right; }
+#gpop[hidden] { display: none; }
+#gpop b { color: var(--accent); font-size: 16px; }
+#gpop p { margin: 4px 0 6px; }
+#gpop .acts, .gl-card .acts { display: flex; flex-wrap: wrap; gap: 6px; }
+#gpop .acts button, .gl-card .acts button { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 99px; padding: 1px 10px; font-size: 12.5px; }
+#gpop small, .gl-note { display: block; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.gl-card { padding: 12px 14px; margin-top: 10px; }
+.gl-card h3 { margin: 0; font-size: 17px; color: var(--accent); }
+.gl-card .alt { color: var(--muted); font-size: 12.5px; }
+.gl-card p { margin: 6px 0 4px; }
+.gl-card.flash { outline: 2px solid var(--accent); }
+.gl-hit { display: block; width: 100%; text-align: right; margin-top: 10px; padding: 10px 14px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--text); font-size: 14.5px; }
+/* ورود: انتخاب پسر/دختر، نام، بازیابی پشتیبان */
+.gpick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+.gpick button { border: 2px solid var(--border); background: var(--surface); border-radius: 16px; padding: 10px 6px 8px; display: grid; justify-items: center; gap: 2px; font-weight: 800; font-size: 16px; }
+.gpick button .spr { margin: 0 auto; }
+.gpick button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.ob-step { font-weight: 800; color: var(--accent); margin: 10px 0 6px; }
+.ob-or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; margin: 18px 0 0; }
+.ob-or::before, .ob-or::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
+.ob-err { color: var(--bad); font-size: 14px; margin: 8px 0 0 !important; min-height: 1em; }
+.ob-logo { width: 96px; height: 96px; border-radius: 24px; display: block; margin: 0 auto 6px; box-shadow: var(--shadow); }
+.loading { text-align: center; padding: 60px 16px; color: var(--muted); }
+/* پشتیبان پیشرفت */
+.backup { padding: 14px 16px; margin-top: 12px; }
+.backup b { display: block; }
+.backup p { margin: 4px 0 10px; color: var(--muted); font-size: 13.5px; line-height: 1.9; }
+.backup .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.backup .btns button { flex: 1 1 140px; }
+.upd { position: fixed; bottom: calc(70px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 50; background: var(--surface); border: 1px solid var(--accent);
+  border-radius: 14px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: 14px; max-width: calc(100% - 24px); }
+/*__SPRITE_CSS__*/
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><b id="appTitle"></b><small id="appSub"></small></div>
+  <span class="pill fire" id="streakPill" title="روزهای پیاپی مطالعه"></span>
+  <span class="pill" id="pointsPill" title="امتیاز"></span>
+  <button class="icon-btn" id="aboutBtn" title="درباره" aria-label="درباره">ℹ️</button>
+  <button class="icon-btn" id="themeBtn" title="روشن / تیره" aria-label="روشن / تیره">◐</button>
+</div></header>
+<main class="wrap" id="view"></main>
+<nav class="tabs"><div class="wrap">
+  <button data-tab="home"><span class="ic">📚</span>درس‌ها</button>
+  <button data-tab="browse"><span class="ic">🗂️</span>همه مسائل</button>
+  <button data-tab="search"><span class="ic">🔎</span>جستجو</button>
+  <button data-tab="videos"><span class="ic">🎬</span>ویدئوها</button>
+  <button data-tab="glossary"><span class="ic">📘</span>واژه‌ها</button>
+  <button data-tab="score"><span class="ic">🏆</span>امتیازها</button>
+</div></nav>
+<canvas id="fx"></canvas>
+<div id="gpop" role="tooltip" hidden></div>
+
+<script>
+/* CFG: تنظیمات ساخت (حالت آفلاین یا PWA، نسخه‌های موجود، نشانی داده‌ها)
+   EMBED: داده نسخه‌ها داخل همین فایل (فقط در فایل آفلاین؛ در PWA جدا بارگیری می‌شود) */
+const CFG = __BUILD_CFG__;
+const EMBED = __EMBED_DATA__;
+
+/* ================= ابزار ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const fa = n => Number(n).toLocaleString("fa-IR");
+const faN = n => n === "" || n == null ? "" : Number(n).toLocaleString("fa-IR", { useGrouping: false });  // شماره مسئله بدون جداکننده
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const today = (d = new Date()) => d.toISOString().slice(0, 10);
+const stripNum = t => t.replace(/\s*\(\s*[0-9۰-۹\-\sا-ی]*\)\s*$/, "").trim();
+const LEVEL = { e: "ضروری", i: "مهم", u: "لازم" };
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* تصویر شخصیت: یک تصویر چندخانه‌ای که هر بار فقط یک خانه‌اش نشان داده می‌شود */
+const SPR = CFG.sprite;
+function spr(name, size = 48, cls = "") {
+  if (!SPR) return "";
+  const k = SPR.cells.indexOf(name); if (k < 0) return "";
+  const c = k % SPR.cols, r = Math.floor(k / SPR.cols);
+  const f = SPR.crop || 0.86, cell = size / f, pad = cell * (1 - f) / 2;   // حاشیه خالی دور هر خانه کمی بریده می‌شود
+  return `<span class="spr ${cls}" aria-hidden="true" style="width:${size}px;height:${size}px;background-size:${SPR.cols * cell}px ${SPR.rows * cell}px;background-position:${-(c * cell + pad)}px ${-(r * cell + pad)}px"></span>`;
+}
+
+/* ================= نسخه‌ها، ورود و پشتیبان =================
+   برنامه دو نسخه دارد: پسران و دختران. فایل آفلاین فقط یکی از آن‌ها را در خود دارد؛
+   PWA هر دو را دارد و بار اول می‌پرسد «پسری یا دختر؟». وضعیت هر نسخه جدا در localStorage
+   با کلید ahkam-<شناسه نسخه> است و نسخه انتخاب‌شده در ahkam-profile.
+   فایل پشتیبان: JSON با type، gender، name و کل state؛ با بازیابی آن، جنسیت و نام هم خوانده می‌شود. */
+const PKEY = "ahkam-profile", BK_TYPE = "ahkam-nojavanan-backup";
+const GNAME = { male: "پسران", female: "دختران" };
+const stKey = g => "ahkam-" + CFG.ids[g];
+const readJSON = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const setG = g => { if (g) document.documentElement.dataset.g = g; };
+const hasProgress = st => !!(st && (st.points || Object.keys(st.quiz || {}).length || Object.keys(st.read || {}).length));
+
+async function readBackup(file) {
+  let o;
+  try { o = JSON.parse(await file.text()); } catch (e) { throw new Error("این فایل خوانده نشد؛ فایل پشتیبان همین برنامه را انتخاب کن."); }
+  if (!o || o.type !== BK_TYPE || !o.state || typeof o.state !== "object" || !CFG.ids[o.gender])
+    throw new Error("این فایل، پشتیبان برنامه «احکام نوجوانان» نیست.");
+  if (!CFG.genders.includes(o.gender)) throw new Error(`این پشتیبان مال نسخه ${GNAME[o.gender]} است؛ آن را در همان نسخه بازیابی کن.`);
+  return o;
+}
+function restoreFrom(file, onErr) {
+  readBackup(file).then(o => {
+    const cur = readJSON(stKey(o.gender));
+    if (hasProgress(cur) && !confirm(`پیشرفت فعلی نسخه ${GNAME[o.gender]} روی این دستگاه با پشتیبان «${o.name || "بی‌نام"}» (${o.date ? new Date(o.date).toLocaleDateString("fa-IR") : ""}) جایگزین شود؟`)) return;
+    if (!writeJSON(stKey(o.gender), o.state)) throw new Error("ذخیره روی این دستگاه ممکن نشد.");
+    writeJSON(PKEY, { gender: o.gender });
+    try { sessionStorage.setItem("ahkam-restored", "1"); } catch (e) {}
+    location.reload();
+  }).catch(e => onErr(e.message));
+}
+function pickFile(cb) {
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = ".json,application/json,text/plain";
+  inp.onchange = () => { if (inp.files[0]) cb(inp.files[0]); };
+  inp.click();
+}
+
+/* نصب PWA روی گوشی/رایانه */
+let installEvt = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; document.dispatchEvent(new Event("installable")); });
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const canInstall = () => CFG.mode === "pwa" && !isStandalone() && !!(installEvt || isIOS);
+function doInstall() {
+  if (installEvt) { installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; }); return; }
+  alert("برای نصب در آیفون/آیپد:\n۱. در Safari دکمه اشتراک‌گذاری (مربع با فلش رو به بالا) را بزن.\n۲. گزینه «Add to Home Screen» را انتخاب کن.\n۳. «Add» را بزن.");
+}
+if (CFG.mode === "pwa" && "serviceWorker" in navigator) {
+  // وقتی سرویس‌ورکر نسخه تازه فعال شد، پیام به‌روزرسانی نشان داده می‌شود (بی‌آنکه وسط آزمون صفحه عوض شود)
+  const hadSW = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadSW || document.querySelector(".upd")) return;
+    const d = document.createElement("div"); d.className = "upd";
+    d.innerHTML = `<span>✨ نسخه تازه برنامه آماده است</span><button class="small-btn">به‌روزرسانی</button>`;
+    d.querySelector("button").onclick = () => location.reload();
+    document.body.appendChild(d);
+  });
+}
+
+/* ================= ورود (بار اول) =================
+   PWA: پسر/دختر + نام؛ فایل آفلاین: فقط نام. در هر دو: بازیابی از فایل پشتیبان. */
+function onboarding(fixedG) {
+  let g = fixedG || null;
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  bg.innerHTML = `<form class="card welcome" id="obForm" novalidate>
+    ${CFG.icon ? `<img class="ob-logo" src="${CFG.icon}" alt="">` : spr("wave", 110) || `<div class="wave">👋</div>`}
+    <h2>سلام! خوش آمدی</h2>
+    <p>اینجا قدم‌به‌قدم احکام ${fixedG ? GNAME[fixedG] : "نوجوانان"} تازه‌مکلف را یاد می‌گیری.</p>
+    ${fixedG ? "" : `<div class="ob-step">پسری یا دختر؟</div>
+    <div class="gpick">${CFG.genders.map(x => `<button type="button" data-g="${x}" aria-pressed="false">${spr("avatar", 64, "g-" + x)}${x === "male" ? "پسر" : "دختر"}</button>`).join("")}</div>`}
+    <div class="ob-step">اسمت چیه؟</div>
+    <input id="obName" maxlength="30" placeholder="اسم کوچکت" autocomplete="given-name">
+    <p class="ob-err" id="obErr" role="alert"></p>
+    <button class="primary" type="submit" style="margin-top:6px">شروع کنیم 🚀</button>
+    <div class="ob-or">قبلاً از این برنامه استفاده کرده‌ای؟</div>
+    <button class="primary ghost" type="button" id="obRestore">📂 بازیابی از فایل پشتیبان</button>
+    <p class="hint">نام${fixedG ? "" : "، پسر یا دختر بودن"}، امتیازها، ستاره‌ها و نشان‌هایت از فایل پشتیبان خوانده می‌شود.</p>
+  </form>`;
+  document.body.appendChild(bg);
+  const err = bg.querySelector("#obErr"), inp = bg.querySelector("#obName");
+  bg.querySelectorAll(".gpick button").forEach(b => b.onclick = () => {
+    g = b.dataset.g; setG(g); err.textContent = "";
+    bg.querySelectorAll(".gpick button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    inp.focus();
+  });
+  if (fixedG) setTimeout(() => inp.focus(), 50);
+  bg.querySelector("#obForm").onsubmit = e => {
+    e.preventDefault();
+    const n = inp.value.trim().replace(/\s+/g, " ");
+    if (!g) { err.textContent = "اول بگو پسری یا دختر 🙂"; return; }
+    if (!n) { err.textContent = "اسمت را بنویس 🙂"; return inp.focus(); }
+    const st = readJSON(stKey(g)) || {};
+    st.name = n;
+    writeJSON(stKey(g), st); writeJSON(PKEY, { gender: g });
+    bg.remove(); launch(g, "new");
+  };
+  bg.querySelector("#obRestore").onclick = () => { err.textContent = ""; pickFile(f => restoreFrom(f, m => { err.textContent = m; })); };
+}
+
+async function launch(g, intro) {
+  setG(g);
+  let APP = EMBED && EMBED[g];
+  if (!APP) {
+    $("#view").innerHTML = `<div class="loading">⏳ در حال آماده‌سازی…</div>`;
+    try { const r = await fetch(CFG.data[g]); if (!r.ok) throw new Error(r.status); APP = await r.json(); }
+    catch (e) {
+      $("#view").innerHTML = `<div class="card loading">⚠️ داده‌های برنامه بارگیری نشد.<br>بار اول باید به اینترنت وصل باشی.
+        <button class="primary" onclick="location.reload()">دوباره امتحان کن</button></div>`;
+      return;
+    }
+  }
+  boot(APP, g, intro);
+}
+
+function start() {
+  const one = CFG.genders.length === 1 ? CFG.genders[0] : null;
+  const p = readJSON(PKEY) || {};
+  const g = one || (CFG.genders.includes(p.gender) ? p.gender : null);
+  setG(g);
+  const st = g && readJSON(stKey(g));
+  if (!g || !(st && st.name)) return onboarding(one);
+  launch(g);
+}
+
+/* ================= برنامه اصلی (پس از انتخاب نسخه) ================= */
+function boot(APP, G, intro) {
+/* ================= داده ================= */
+const ITEMS = new Map();
+APP.items.forEach(it => { it.src = it.u[0] === "R" ? "r" : "e"; it.path = APP.paths[it.p]; ITEMS.set(it.u, it); });
+const urlOf = it => it.src === "r" ? `https://makarem.ir/ahkam/fa/home/treatise/${it.u.slice(2)}` : `https://makarem.ir/ahkam/fa/home/istifta/${it.u.slice(2)}`;
+const bodyOf = it => it.src === "r" ? it.x : (it.q + "\n" + it.a);
+const VIDS = APP.videos || [];
+const vidUrl = v => `https://video.makarem.ir/fa/video/index/x?id=${v.id}`;
+const vidName = v => `${v.g}: ${v.t}`;
+const seenBtnHTML = id => `<button class="seen-btn" data-seen="${id}" aria-pressed="${!!state.seen[id]}" title="بعد از دیدن ویدئو بزن">${state.seen[id] ? "دیدم ✓" : "دیدم"}</button>`;
+const vidLinks = it => it.v ? `<div class="vids">${it.v.map(k => VIDS[k]).map(v => `<div class="vlink ${state.seen[v.id] ? "seen" : ""}" data-vbox="${v.id}">
+  <a href="${vidUrl(v)}" target="_blank" rel="noopener" data-vid="${v.id}" title="پخش در سایت video.makarem.ir"><span class="pl">▶</span>
+    <span><small>🎬 ویدئوی آموزشی</small><b>${esc(vidName(v))}</b></span></a>${seenBtnHTML(v.id)}</div>`).join("")}</div>` : "";
+const vidCards = ks => `<div class="vcards">${ks.map(k => VIDS[k]).map(v => `<div class="vcard ${state.seen[v.id] ? "seen" : ""}" data-vbox="${v.id}">
+  <a href="${vidUrl(v)}" target="_blank" rel="noopener" data-vid="${v.id}" title="پخش در سایت video.makarem.ir">
+  <span class="th">🎬${v.img ? `<img src="${esc(v.img)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="play">▶</span>${state.seen[v.id] ? `<span class="ok">✓ دیده‌شده</span>` : ""}</span>
+  <span class="t">${esc(v.t)}</span></a>
+  <div class="vfoot"><small>${esc(v.g)}</small>${seenBtnHTML(v.id)}</div></div>`).join("")}</div>`;
+const lessonOf = new Map();
+APP.lessons.forEach((L, i) => L.items.forEach(u => lessonOf.set(u, i)));
+
+/* ================= وضعیت (فقط در همین دستگاه) ================= */
+const KEY = "ahkam-" + APP.id;
+let state = { name: null, read: {}, quiz: {}, points: 0, streak: { last: null, count: 0 }, badgeTier: {}, searches: 0, bm: {},
+  stats: { correct: 0, perfects: 0, bestStreak: 0, reviewed: 0, mastered: 0 }, unlockAll: true, theme: null, firstPassGiven: {}, review: {}, certDate: null };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+state.stats = Object.assign({ correct: 0, perfects: 0, bestStreak: 0, reviewed: 0, mastered: 0 }, state.stats);
+state.bm = state.bm || {}; state.badgeTier = state.badgeTier || {}; state.review = state.review || {};
+// مواردی که امتیاز خواندنشان یک بار داده شده؛ برداشتن و زدن دوباره «خواندم» امتیاز تازه نمی‌دهد
+state.seen = state.seen || {}; state.seenPts = state.seenPts || {};   // ویدئوهای دیده‌شده (با شماره ویدئو)
+if (!state.readPts) { state.readPts = {}; for (const u in state.read) if (state.read[u]) state.readPts[u] = 1; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const NAME = () => state.name || "دوست من";
+
+/* ================= پشتیبان پیشرفت =================
+   همه وضعیت (نام، جنسیت، امتیاز، ستاره، نشان، مرور، ذخیره‌ها) در یک فایل JSON کوچک.
+   روی گوشی می‌شود فایل را مستقیم به پیام‌رسان یا ایمیل فرستاد (منوی اشتراک گوشی). */
+function backupFile() {
+  state.lastBackup = today(); save();
+  const data = { type: BK_TYPE, v: 1, app: "احکام نوجوانان", gender: G, version: APP.id, name: state.name, date: new Date().toISOString(), state };
+  const safe = (state.name || "").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 30);
+  const fname = `ahkam-backup${safe ? "-" + safe : ""}-${today()}.json`;
+  return new File([JSON.stringify(data)], fname, { type: "application/json" });
+}
+const canShareFile = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["{}"], "t.json", { type: "application/json" })] })); } catch (e) { return false; } };
+function downloadBackup() {
+  const f = backupFile(), a = document.createElement("a");
+  a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  toast("💾", "فایل پشتیبان ذخیره شد", f.name);
+}
+function shareBackup() {
+  const f = backupFile();
+  navigator.share({ files: [f], title: "پشتیبان احکام نوجوانان" })
+    .then(() => toast("📤", "پشتیبان فرستاده شد", "فایل را جایی امن نگه دار"))
+    .catch(e => { if (e.name !== "AbortError") downloadBackup(); });
+}
+function backupCardHTML() {
+  let last = "هنوز پشتیبان نگرفته‌ای.";
+  if (state.lastBackup) { try { last = "آخرین پشتیبان: " + new Date(state.lastBackup).toLocaleDateString("fa-IR", { month: "long", day: "numeric" }); } catch (e) {} }
+  return `<div class="section-title">پشتیبان پیشرفت</div>
+    <section class="card backup"><b>💾 پیشرفتت را نگه دار</b>
+      <p>پیشرفت فقط روی همین دستگاه است. با فایل پشتیبان می‌توانی آن را به گوشی یا برنامه دیگری ببری،
+        یا اگر حافظه مرورگر پاک شد، برگردانی. ${last}</p>
+      <div class="btns">
+        <button class="small-btn" id="bkSave">💾 ذخیره فایل پشتیبان</button>
+        ${canShareFile() ? `<button class="small-btn" id="bkShare">📤 فرستادن پشتیبان</button>` : ""}
+        <button class="small-btn ghost" id="bkLoad">📂 بازیابی از پشتیبان</button>
+      </div>
+      <p class="ob-err" id="bkErr" role="alert"></p></section>`;
+}
+function bindBackup() {
+  $("#bkSave").onclick = downloadBackup;
+  $("#bkShare")?.addEventListener("click", shareBackup);
+  $("#bkLoad").onclick = () => { $("#bkErr").textContent = ""; pickFile(f => restoreFrom(f, m => { $("#bkErr").textContent = m; })); };
+}
+
+/* ================= امتیاز، روزهای پیاپی، نشان‌ها =================
+   نشان‌ها چندسطحی‌اند (مثل نشان‌های گوگل‌مپ): با هر سطح پررنگ‌تر می‌شوند
+   و حلقه دورشان، پیشرفت تا سطح بعد را نشان می‌دهد. */
+const passed = L => !!(state.quiz[L.id] && state.quiz[L.id].passed);
+const readTotal = () => Object.values(state.read).filter(Boolean).length;
+const seenTotal = () => VIDS.filter(v => state.seen[v.id]).length;
+const bmTotal = () => Object.keys(state.bm).length;
+const starsTotal = () => APP.lessons.reduce((s, L) => s + (state.quiz[L.id] ? starsFor(state.quiz[L.id].best) : 0), 0);
+const nL = APP.lessons.length;
+const allPassed = () => APP.lessons.every(passed);
+const BADGES = [
+  { id: "reader", icon: "📖", title: "کتاب‌خوان", unit: "مسئله خوانده‌شده", tiers: [1, 10, 100, 1000], val: readTotal },
+  { id: "answers", icon: "✅", title: "پاسخ‌گو", unit: "پاسخ درست", tiers: [20, 50, 100, 250], val: () => state.stats.correct },
+  { id: "perfect", icon: "💯", title: "بی‌نقص", unit: "آزمون بدون غلط", tiers: [1, 3, 5, 10], val: () => state.stats.perfects },
+  { id: "lessons", icon: "🎓", title: "درس‌خوان", unit: "درس قبول‌شده", tiers: [...new Set([1, Math.ceil(nL / 2), nL])], val: () => APP.lessons.filter(passed).length },
+  { id: "stars", icon: "⭐", title: "ستاره‌چین", unit: "ستاره", tiers: [3, Math.ceil(nL * 1.5), nL * 3], val: starsTotal },
+  { id: "streak", icon: "🔥", title: "پیوسته", unit: "روز پیاپی (بهترین رکورد)", tiers: [3, 7, 14, 30], val: () => state.stats.bestStreak },
+  { id: "searcher", icon: "🔎", title: "جستجوگر", unit: "جستجو", tiers: [5, 20, 50], val: () => state.searches },
+  { id: "collector", icon: "🔖", title: "گردآورنده", unit: "حکم ذخیره‌شده", tiers: [1, 10, 30], val: bmTotal },
+  { id: "reviewer", icon: "🔁", title: "مرورگر", unit: "سؤال کاملاً یادگرفته در مرور", tiers: [1, 10, 30], val: () => state.stats.mastered },
+  { id: "watcher", icon: "🎬", title: "تماشاگر", unit: "ویدئوی دیده‌شده", tiers: [...new Set([1, 10, Math.ceil(VIDS.length / 2), VIDS.length])].filter(n => n <= VIDS.length), val: seenTotal },
+  { id: "graduate", icon: "📜", title: "فارغ‌التحصیل", unit: "گواهی پایان دوره", tiers: [1], val: () => allPassed() ? 1 : 0 },
+];
+function badgeInfo(b) {
+  const v = b.val(), tier = b.tiers.filter(t => v >= t).length, max = tier === b.tiers.length;
+  const next = max ? b.tiers[b.tiers.length - 1] : b.tiers[tier];
+  return { v, tier, max, next, pct: max ? 100 : Math.min(100, Math.round(100 * v / next)) };
+}
+const levelOf = p => Math.floor(p / 200) + 1;
+function addPoints(n, x, y) {
+  const before = levelOf(state.points);
+  state.points += n; save(); updateHeader();
+  if (x != null) floatText(`+${fa(n)}`, x, y);
+  if (levelOf(state.points) > before) toast("⬆️", `${NAME()}، رسیدی به سطح ${fa(levelOf(state.points))}!`, "همین‌طور ادامه بده");
+}
+function touchStreak() {
+  const t = today(), y = today(new Date(Date.now() - 864e5));
+  if (state.streak.last === t) return;
+  state.streak.count = state.streak.last === y ? state.streak.count + 1 : 1;
+  state.streak.last = t;
+  state.stats.bestStreak = Math.max(state.stats.bestStreak, state.streak.count);
+  save(); updateHeader();
+  if (state.streak.count > 1) toast("🔥", `${fa(state.streak.count)} روز پیاپی، ${NAME()}!`, "عالی است؛ هر روز کمی مطالعه");
+}
+function checkBadges() {
+  let delay = 900;
+  for (const b of BADGES) {
+    const { tier } = badgeInfo(b), was = state.badgeTier[b.id] || 0;
+    if (tier > was) {
+      state.badgeTier[b.id] = tier;
+      const lvl = tier === 1 ? `نشان جدید: ${b.title}` : `نشان «${b.title}» سطح ${fa(tier)}`;
+      setTimeout(() => toast(b.icon, lvl, `${fa(b.tiers[tier - 1])} ${b.unit}`), delay); delay += 1200;
+    }
+  }
+  save();
+}
+/* ================= مرور هوشمند =================
+   سؤالی که غلط جواب داده شود به جعبه ۱ می‌رود و فردا دوباره می‌آید.
+   هر بار درست جواب دادن، آن را به جعبه بعد می‌برد و فاصله بیشتر می‌شود (۱، ۳، ۷، ۱۴ روز).
+   بعد از جعبه ۴، سؤال «کاملاً یاد گرفته شده» حساب می‌شود و از مرور بیرون می‌رود. */
+const GAPS = [1, 3, 7, 14];
+const addDays = n => today(new Date(Date.now() + n * 864e5));
+const QBYID = new Map(APP.questions.map(q => [q.id, q]));
+const reviewIds = () => Object.keys(state.review).filter(id => QBYID.has(id));
+const dueIds = () => reviewIds().filter(id => state.review[id].due <= today());
+function reviewWrong(id) { state.review[id] = { box: 1, due: addDays(GAPS[0]) }; }
+function reviewRight(id) {  // فقط اگر در صف مرور باشد؛ برمی‌گرداند آیا کاملاً یاد گرفته شد
+  const r = state.review[id]; if (!r) return false;
+  if (r.box >= GAPS.length) { delete state.review[id]; state.stats.mastered++; return true; }
+  r.box++; r.due = addDays(GAPS[r.box - 1]); return false;
+}
+const nextDue = () => reviewIds().map(id => state.review[id].due).sort()[0];
+function dayWord(d) {
+  const n = Math.round((new Date(d) - new Date(today())) / 864e5);
+  return n <= 0 ? "امروز" : n === 1 ? "فردا" : n === 2 ? "پس‌فردا" : `${fa(n)} روز دیگر`;
+}
+
+function starsFor(best) { return best >= 100 ? 3 : best >= 85 ? 2 : best >= APP.pass ? 1 : 0; }
+const starsHTML = n => `<span class="stars">${[0, 1, 2].map(k => k < n ? "★" : `<span class="off">★</span>`).join("")}</span>`;
+
+function updateHeader() {
+  $("#pointsPill").textContent = `⭐ ${fa(state.points)}`;
+  const live = state.streak.last === today() || state.streak.last === today(new Date(Date.now() - 864e5));
+  $("#streakPill").textContent = `🔥 ${fa(live ? state.streak.count : 0)}`;
+}
+
+/* ================= جلوه‌های تشویق ================= */
+const cv = $("#fx"), cx = cv.getContext("2d");
+let parts = [], anim = null;
+function fx(kind = "confetti") {
+  if (reduced) return;
+  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  const acc = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  const colors = [acc, "#ffc940", "#ff6b6b", "#4cc98a", "#5aa9ff", "#c77dff"];
+  const n = kind === "stars" ? 70 : 130;
+  for (let i = 0; i < n; i++) {
+    const star = kind === "stars" || Math.random() < .25;
+    parts.push(kind === "stars"
+      ? { x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .6, vx: (Math.random() - .5) * 1.2, vy: 2 + Math.random() * 3, r: 7 + Math.random() * 8, rot: Math.random() * 6, vr: (Math.random() - .5) * .2, c: "#ffc940", star: true, life: 1 }
+      : { x: innerWidth / 2, y: innerHeight * .35, vx: (Math.random() - .5) * 14, vy: -6 - Math.random() * 9, r: 4 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, c: pick(colors), star, life: 1 });
+  }
+  if (!anim) anim = requestAnimationFrame(step);
+}
+function drawStar(x, y, r, rot) {
+  cx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = rot + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; cx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  cx.closePath(); cx.fill();
+}
+function step() {
+  cx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 30);
+  for (const p of parts) {
+    p.vy += .25; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= .006;
+    cx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.5)); cx.fillStyle = p.c;
+    if (p.star) drawStar(p.x, p.y, p.r, p.rot);
+    else { cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore(); }
+  }
+  cx.globalAlpha = 1;
+  anim = parts.length ? requestAnimationFrame(step) : (cx.clearRect(0, 0, innerWidth, innerHeight), null);
+}
+function toast(icon, title, sub = "") {
+  const t = document.createElement("div");
+  t.className = "toast"; t.innerHTML = `<span class="ti">${icon}</span><div><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3300);
+}
+function floatText(txt, x, y) {
+  const f = document.createElement("div"); f.className = "float"; f.textContent = txt;
+  f.style.left = x + "px"; f.style.top = y + "px"; document.body.appendChild(f); setTimeout(() => f.remove(), 1000);
+}
+
+/* ================= جستجو =================
+   - یکسان‌سازی ی/ک عربی و فارسی، همزه، اعراب، کشیده، نیم‌فاصله و اعداد
+   - ریشه‌یابی سبک (می/نمی، ها/های/ان/ات/ی ...)
+   - تطبیق نزدیک: پیشوند و غلط تایپی (فاصله ویرایشی)
+   - کلمات لازم نیست کنار هم باشند؛ نزدیکی کلمات امتیاز بیشتری دارد
+   - مترادف‌ها (ادرار = بول ...) و جستجو با شماره مسئله */
+const CH = { "ي": "ی", "ى": "ی", "ئ": "ی", "ك": "ک", "ة": "ه", "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ؤ": "و" };
+"۰۱۲۳۴۵۶۷۸۹".split("").forEach((d, i) => CH[d] = String(i));
+"٠١٢٣٤٥٦٧٨٩".split("").forEach((d, i) => CH[d] = String(i));
+const norm = s => s.replace(/[ً-ٰٟؐ-ؚـ]/g, "").replace(/[يىئكةأإآٱؤ۰-۹٠-٩]/g, c => CH[c]).toLowerCase();
+const words = s => norm(s).replace(/[‌‏‎]/g, "").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const STOP = new Set("و در به از که را با این ان یا تا بر برای است هست هم یک اگر چه ایا ای او اش شود کند باشد حکم مساله مسیله چیست چگونه چطور کسی انسان باید دارد کرد شد شده می نمی ها های".split(" "));
+function stem(w) {
+  if (w.length <= 3 || /^\d+$/.test(w)) return w;
+  for (const p of ["نمی", "می"]) if (w.startsWith(p) && w.length - p.length >= 3) { w = w.slice(p.length); break; }
+  for (const s of ["هایی", "های", "ها", "ترین", "ات", "ان", "ای", "ی"]) if (w.endsWith(s) && w.length - s.length >= 2) return w.slice(0, -s.length);
+  return w;
+}
+const SYN = {};
+for (const [k, vs] of Object.entries(APP.synonyms)) SYN[stem(words(k)[0])] = vs.map(v => stem(words(v)[0]));
+
+let IDX = null;
+function buildIndex() {
+  const docs = [], post = new Map();
+  APP.items.forEach((it, di) => {
+    const tt = words(it.t).map(stem), bt = words(bodyOf(it)).map(stem), pt = words(it.path.join(" ")).map(stem);
+    docs.push({ it, tt: new Set(tt), pt: new Set(pt), bt, bs: new Set(bt), flat: norm(it.t + " " + bodyOf(it)).replace(/[‌]/g, "").replace(/\s+/g, " ") });
+    for (const w of new Set([...tt, ...bt, ...pt])) { if (!post.has(w)) post.set(w, []); post.get(w).push(di); }
+  });
+  IDX = { docs, post, vocab: [...post.keys()], N: docs.length };
+}
+function lev(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return Infinity;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+    if (best > max) return Infinity;
+    prev = cur;
+  }
+  return prev[b.length] <= max ? prev[b.length] : Infinity;
+}
+function expand(t) {
+  const m = new Map(), set = (v, w) => { if (IDX.post.has(v) && (m.get(v) || 0) < w) m.set(v, w); };
+  set(t, 1);
+  (SYN[t] || []).forEach(s => set(s, .9));
+  for (const v of IDX.vocab) {
+    if (v === t || v.length < 3 || STOP.has(v)) continue;
+    if (t.length >= 3 && v.startsWith(t)) set(v, .75);
+    else if (v.length >= 3 && t.startsWith(v)) set(v, .6);
+    else if (t.length >= 4) { const d = lev(t, v, t.length >= 7 ? 2 : 1); if (d === 1) set(v, .55); else if (d === 2) set(v, .4); }
+  }
+  return m;
+}
+function search(query, srcFilter = "all") {
+  if (!IDX) buildIndex();
+  const nq = norm(query).trim();
+  const numM = nq.match(/^(?:مسیله|مساله|مسله)?\s*(\d{1,4})$/);
+  let terms = [];
+  for (const w of words(query)) {
+    if (STOP.has(w)) continue;
+    const t = stem(w);
+    if (STOP.has(t)) continue;
+    // کلمه‌های چسبیده مثل «نمازمسافر» → «نماز» + «مسافر»
+    if (!IDX.post.has(t) && t.length >= 5) {
+      let split = null;
+      for (let k = 2; k <= t.length - 2 && !split; k++) {
+        const a = stem(t.slice(0, k)), b = stem(t.slice(k));
+        if (IDX.post.has(a) && IDX.post.has(b) && !STOP.has(a) && !STOP.has(b) && a.length >= 2 && b.length >= 3) split = [a, b];
+      }
+      if (split) { terms.push(...split); continue; }
+    }
+    terms.push(t);
+  }
+  terms = [...new Set(terms)];
+  const scores = new Map(), hits = new Map(), used = new Set();
+  const cands = terms.map(t => expand(t));
+  terms.forEach((t, ti) => {
+    const cand = cands[ti];
+    for (const [v, w] of cand) {
+      used.add(v);
+      const idf = Math.log(1 + IDX.N / IDX.post.get(v).length);
+      for (const di of IDX.post.get(v)) {
+        const d = IDX.docs[di], s = w * idf * (d.tt.has(v) ? 1.5 : d.bs.has(v) ? 1 : .7);
+        const key = di + ":" + ti, prev = hits.get(key) || 0;
+        if (s > prev) { hits.set(key, s); scores.set(di, (scores.get(di) || 0) + s - prev); }
+      }
+    }
+  });
+  const flatQ = nq.replace(/[‌]/g, "").replace(/\s+/g, " ");
+  const want = cands.map((m, ti) => new Set([terms[ti], ...m.keys()]));
+  const res = [];
+  for (const [di, s0] of scores) {
+    const d = IDX.docs[di];
+    if (srcFilter !== "all" && d.it.src !== srcFilter) continue;
+    const matched = terms.filter((_, ti) => hits.has(di + ":" + ti)).length;
+    const cov = terms.length ? matched / terms.length : 0;
+    if (terms.length >= 2 && matched < Math.ceil(terms.length / 2)) continue;  // دست‌کم نیمی از کلمات
+    let s = s0 * Math.pow(.4 + cov, 2);
+    if (terms.length >= 2 && cov === 1) {
+      // نزدیکی کلمات: کوچک‌ترین پنجره‌ای که همه کلمات در آن آمده‌اند
+      const pos = []; d.bt.forEach((w, k) => want.forEach((ws, ti) => { if (ws.has(w)) pos.push([k, ti]); }));
+      let best = Infinity; const cnt = new Map(); let l = 0, have = 0;
+      for (let r = 0; r < pos.length; r++) {
+        const tr = pos[r][1]; cnt.set(tr, (cnt.get(tr) || 0) + 1); if (cnt.get(tr) === 1) have++;
+        while (have === terms.length) { best = Math.min(best, pos[r][0] - pos[l][0]); const tl = pos[l][1]; cnt.set(tl, cnt.get(tl) - 1); if (!cnt.get(tl)) have--; l++; }
+      }
+      if (best < Infinity) s *= 1 + 1.2 / (1 + Math.max(0, best - terms.length) / 3);
+    }
+    if (flatQ.length > 3 && d.flat.includes(flatQ)) s *= 1.6;
+    if (d.it.l === "e") s *= 1.1;
+    if (d.it.src === "r") s *= 1.15;  // رساله منبع اصلی است
+    res.push({ it: d.it, s });
+  }
+  if (numM) {
+    const n = +numM[1];
+    APP.items.filter(it => it.n && it.n.includes(n) && (srcFilter === "all" || srcFilter === "r")).forEach(it => {
+      const r = res.find(r => r.it === it); if (r) r.s += 1e6; else res.push({ it, s: 1e6 });
+    });
+  }
+  res.sort((a, b) => b.s - a.s);
+  return { results: res.slice(0, 60), total: res.length, used };
+}
+function markHTML(text, used) {
+  if (!used || !used.size) return esc(text);
+  return text.split(/(\s+)/).map(w => {
+    const ws = words(w);
+    return ws.length && ws.some(x => used.has(stem(x))) ? `<mark>${esc(w)}</mark>` : esc(w);
+  }).join("");
+}
+function snippet(text, used, span = 26) {
+  const parts = text.split(/\s+/);
+  let at = parts.findIndex(w => words(w).some(x => used.has(stem(x))));
+  if (at < 0) at = 0;
+  const s = Math.max(0, at - 8), e = Math.min(parts.length, s + span);
+  return (s > 0 ? "… " : "") + markHTML(parts.slice(s, e).join(" "), used) + (e < parts.length ? " …" : "");
+}
+
+/* ================= کارت مسئله ================= */
+function readBtnHTML(u) {
+  return `<button class="read-btn" data-read="${u}" aria-pressed="${!!state.read[u]}">${state.read[u] ? "خواندم ✓" : "خواندم"}</button>`;
+}
+function bmBtnHTML(u) {
+  return `<button class="bm-btn" data-bm="${u}" aria-pressed="${!!state.bm[u]}" title="ذخیره برای مراجعه بعدی">${state.bm[u] ? "🔖 ذخیره شد" : "🔖 ذخیره"}</button>`;
+}
+function itemHTML(it, { used = null } = {}) {
+  const body = it.src === "r"
+    ? `<p class="ruling">${markHTML(it.x, used)}</p>`
+    : it.a ? `<dl class="qa"><dt>پرسش</dt><dd>${markHTML(it.q, used)}</dd><dt>پاسخ</dt><dd>${markHTML(it.a, used)}</dd></dl>`
+      : `<p class="ruling">${markHTML(it.q, used)}</p>`;
+  const kind = it.src === "r" ? `رساله · مسئله ${faN(it.n[0] || "")}` : "استفتاء";
+  const li = lessonOf.get(it.u);
+  return `<article class="card item ${state.read[it.u] ? "read" : ""}" id="${it.u}">
+    <div class="item-top">${LEVEL[it.l] ? `<span class="lvl ${it.l}">${LEVEL[it.l]}</span>` : ""}<span class="kind">${kind}</span></div>
+    <h3>${markHTML(stripNum(it.t), used)}</h3>
+    <div class="crumb">${esc(it.path.join(" › "))}</div>
+    ${body}
+    ${vidLinks(it)}
+    <div class="item-foot"><a href="${urlOf(it)}" target="_blank" rel="noopener">مشاهده در سایت</a>
+      <span class="foot-btns">${bmBtnHTML(it.u)}${readBtnHTML(it.u)}</span></div>
+    ${li != null && current.tab !== "lesson" ? `<div class="hint">این مورد در <a href="#" data-goto="${li}">درس ${fa(li + 1)}: ${esc(APP.lessons[li].title)}</a> هم آمده است.</div>` : ""}
+  </article>`;
+}
+
+/* ذخیره و «خواندم» — یک جا برای همه بخش‌ها (درس، فهرست، جستجو، ذخیره‌شده‌ها) */
+document.addEventListener("click", e => {
+  const bm = e.target.closest("[data-bm]");
+  if (bm) {
+    const u = bm.dataset.bm;
+    if (state.bm[u]) delete state.bm[u]; else state.bm[u] = Date.now();
+    save(); checkBadges();
+    $$(`[data-bm="${u}"]`).forEach(b => b.outerHTML = bmBtnHTML(u));
+    if (state.bm[u]) floatText("🔖", e.clientX, e.clientY - 20);
+    return;
+  }
+  const sn = e.target.closest("[data-seen]");
+  if (sn) {
+    const id = +sn.dataset.seen;
+    if (state.seen[id]) delete state.seen[id]; else state.seen[id] = 1;
+    const first = !!state.seen[id] && !state.seenPts[id];
+    if (first) state.seenPts[id] = 1;
+    save();
+    if (first) { touchStreak(); addPoints(5, e.clientX, e.clientY - 20); }
+    checkBadges();
+    refreshVid(id);
+    if (current.tab === "videos") videosHead();
+    return;
+  }
+  const va = e.target.closest("a[data-vid]");
+  if (va && !state.seen[+va.dataset.vid]) pendingVid = +va.dataset.vid;
+  const rd = e.target.closest("[data-read]");
+  if (rd) {
+    const u = rd.dataset.read;
+    state.read[u] = !state.read[u];
+    const first = state.read[u] && !state.readPts[u];
+    if (first) state.readPts[u] = 1;
+    save();
+    if (first) { touchStreak(); addPoints(5, e.clientX, e.clientY - 20); }
+    checkBadges();
+    $$(`[data-read="${u}"]`).forEach(b => b.outerHTML = readBtnHTML(u));
+    document.getElementById(u)?.classList.toggle("read", !!state.read[u]);
+    if (current.tab === "lesson") afterLessonRead(u, first);
+    return;
+  }
+  const g = e.target.closest("[data-goto]");
+  if (g) { e.preventDefault(); $(".sheet-bg")?.remove(); go("lesson", +g.dataset.goto); }
+});
+
+/* ================= ویدئوها =================
+   ویدئوها در سایت video.makarem.ir پخش می‌شوند؛ برنامه نمی‌تواند بفهمد کاربر تا آخر دیده یا نه،
+   پس خودش «دیدم» را می‌زند. وقتی از سایت ویدئو برمی‌گردد، دکمه «دیدم» همان ویدئو یادآوری می‌شود. */
+let pendingVid = null;
+function refreshVid(id) {
+  $$(`[data-seen="${id}"]`).forEach(b => b.outerHTML = seenBtnHTML(id));
+  $$(`[data-vbox="${id}"]`).forEach(b => {
+    b.classList.toggle("seen", !!state.seen[id]);
+    const th = b.querySelector(".th"); if (!th) return;
+    th.querySelector(".ok")?.remove();
+    if (state.seen[id]) th.insertAdjacentHTML("beforeend", `<span class="ok">✓ دیده‌شده</span>`);
+  });
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || pendingVid == null) return;
+  const id = pendingVid; pendingVid = null;
+  if (state.seen[id]) return;
+  setTimeout(() => {
+    $$(`[data-seen="${id}"]`).forEach(b => b.classList.add("nudge"));
+    toast("🎬", "ویدئو را دیدی؟", "اگر دیدی، «دیدم» را بزن");
+  }, 400);
+});
+let vidState = { g: "all" };
+function videosHead() {
+  const n = seenTotal(), N = VIDS.length, p = N ? Math.round(100 * n / N) : 0;
+  const el = $("#vhead"); if (!el) return;
+  el.innerHTML = `<div class="ring" style="--p:${p}"><span>${fa(p)}٪</span></div>
+    <div><h2>🎬 ویدئوهای آموزشی</h2><p>${fa(n)} از ${fa(N)} ویدئو را دیده‌ای${n < N ? ` · هر ویدئوی تازه ${fa(5)} امتیاز` : " · همه را دیدی! 🎉"}</p>
+    <p>موشن‌گرافیک‌های دفتر آیت‌الله العظمی مکارم شیرازی در video.makarem.ir (برای دیدن، اینترنت لازم است). بعد از دیدن هر ویدئو، «دیدم» را بزن.</p></div>`;
+}
+function videos() {
+  const groups = (APP.videoGroups || []).filter(g => VIDS.some(v => v.g === g));
+  const shown = g => VIDS.map((v, k) => [v, k]).filter(([v]) => (vidState.g === "all" || vidState.g === "new" ? true : v.g === vidState.g) && (vidState.g !== "new" || !state.seen[v.id]));
+  $("#view").innerHTML = `<section class="card vhead" id="vhead"></section>
+    <div class="chips">${[["all", "همه"], ["new", "ندیده‌ها"], ...groups.map(g => [g, g])].map(([v, t]) =>
+      `<button data-vg="${esc(v)}" aria-pressed="${vidState.g === v}">${esc(t)}${v !== "all" && v !== "new" ? ` <small>${fa(VIDS.filter(x => x.g === v && state.seen[x.id]).length)}/${fa(VIDS.filter(x => x.g === v).length)}</small>` : ""}</button>`).join("")}</div>
+    ${groups.map(g => { const ks = shown().filter(([v]) => v.g === g).map(([, k]) => k);
+      return ks.length ? `<div class="section-title">${esc(g)}</div>${vidCards(ks)}` : ""; }).join("") || `<p class="stat">همه ویدئوها را دیده‌ای! 🎉</p>`}`;
+  videosHead();
+  $$("[data-vg]").forEach(b => b.onclick = () => { vidState.g = b.dataset.vg; videos(); });
+  scrollTo(0, 0);
+}
+
+/* ================= واژه‌نامه =================
+   تعریف‌ها توضیح ساده برنامه‌اند و متن احکام را تغییر نمی‌دهند:
+   فقط دور واژه در متن یک برچسب گذاشته می‌شود تا با نگه داشتن موس یا لمس، معنایش دیده شود.
+   در هر کارت، هر واژه فقط اولین بار علامت می‌خورد تا متن شلوغ نشود. */
+const glKey = s => norm(s).replace(/[‌\s]+/g, " ").trim();
+const GL = (APP.glossary || []).map((g, i) => ({ ...g, i, keys: [g.t, ...(g.v || [])].map(glKey) }));
+const GLKEY = new Map();
+GL.forEach(g => { if (g.m !== 0) g.keys.forEach(k => { if (!GLKEY.has(k)) GLKEY.set(k, g.i); }); });
+const GL_VAR = { "ی": "[یيىئ]", "ک": "[کك]", "ه": "[هة]", "ا": "[اأإآٱ]", "و": "[وؤ]" };
+const GL_RE = GLKEY.size ? new RegExp("(?<!\\p{L})(" + [...GLKEY.keys()].sort((a, b) => b.length - a.length).map(k =>
+  [...k].map(c => c === " " ? "[\\s\\u200c\\u00a0]*" : (GL_VAR[c] || c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) + "[\\u064b-\\u0670\\u0640]*").join("")).join("|") +
+  ")(?:\\u200c?(?:هایی|های|ها|اش|شان|ات|ای|ی|ش))?(?!\\p{L})", "gu") : null;
+const GL_SEL = ".ruling, .qa dd, .explain blockquote, .quiz .q";
+function glossify(root) {
+  if (!GL_RE) return;
+  const blocks = root.matches(GL_SEL) ? [root] : [...root.querySelectorAll(GL_SEL)];
+  for (const el of blocks) {
+    if (el.dataset.gl) continue;
+    el.dataset.gl = 1;
+    const card = el.closest("article, .explain, .quiz") || el;
+    const seen = card._gl || (card._gl = new Set());
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const txt = node.nodeValue; GL_RE.lastIndex = 0;
+      let m, last = 0, any = false; const frag = document.createDocumentFragment();
+      while ((m = GL_RE.exec(txt))) {
+        const gi = GLKEY.get(glKey(m[1]));
+        if (gi == null || seen.has(gi)) continue;
+        seen.add(gi); any = true;
+        frag.append(txt.slice(last, m.index));
+        const sp = document.createElement("span");
+        sp.className = "term"; sp.dataset.g = gi; sp.tabIndex = 0; sp.textContent = m[0];
+        frag.append(sp); last = m.index + m[0].length;
+      }
+      if (any) { frag.append(txt.slice(last)); node.replaceWith(frag); }
+    }
+  }
+}
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) glossify(n); })
+  .observe(document.body, { childList: true, subtree: true });
+
+const gpop = $("#gpop");
+let gpopFor = null, gpopTimer = null;
+const glRefs = g => (g.r || []).map(u => ITEMS.get(u)).filter(Boolean);
+const glActs = g => glRefs(g).map(it => `<button data-glref="${it.u}">📖 تعریف در رساله: مسئله ${faN(it.n[0])}</button>`).join("");
+function showTerm(el) {
+  const g = GL[+el.dataset.g]; if (!g) return;
+  clearTimeout(gpopTimer); gpopTimer = null;
+  $$(".term.on").forEach(x => x.classList.remove("on")); el.classList.add("on");
+  gpopFor = el;
+  gpop.innerHTML = `<b>${esc(g.t)}</b><p>${esc(g.d)}</p>
+    <div class="acts">${glActs(g)}<button data-glall="${g.i}">📘 همه واژه‌ها</button></div>
+    <small>توضیح ساده برای فهم بهتر؛ حکم همان متن رساله است.</small>`;
+  gpop.hidden = false;
+  const r = el.getBoundingClientRect(), w = gpop.offsetWidth, h = gpop.offsetHeight;
+  const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+  const top = r.bottom + 8 + h < innerHeight - 70 ? r.bottom + 8 : Math.max(8, r.top - h - 8);
+  gpop.style.left = left + "px"; gpop.style.top = top + "px";
+}
+function hideTerm() { clearTimeout(gpopTimer); gpopTimer = null; gpop.hidden = true; gpopFor?.classList.remove("on"); gpopFor = null; }
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.addEventListener("mouseover", e => {
+    const t = e.target.closest?.(".term");
+    if (t) { clearTimeout(gpopTimer); gpopTimer = t === gpopFor ? null : setTimeout(() => showTerm(t), 250); return; }
+    if (e.target.closest?.("#gpop")) { clearTimeout(gpopTimer); gpopTimer = null; return; }
+    if (gpopFor || gpopTimer) { clearTimeout(gpopTimer); gpopTimer = setTimeout(hideTerm, 350); }
+  });
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest(".term");
+  if (t) { e.preventDefault(); e.stopPropagation(); t === gpopFor && !gpop.hidden ? hideTerm() : showTerm(t); return; }
+  const ref = e.target.closest("[data-glref]");
+  if (ref) { e.stopPropagation(); const it = ITEMS.get(ref.dataset.glref); hideTerm(); if (it) openSheet([it]); return; }
+  const all = e.target.closest("[data-glall]");
+  if (all) { e.stopPropagation(); hideTerm(); $(".sheet-bg")?.remove(); go("glossary", +all.dataset.glall); return; }
+  if (!e.target.closest("#gpop")) hideTerm();
+}, true);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !gpop.hidden) { e.stopPropagation(); hideTerm(); }
+  else if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("term")) { e.preventDefault(); showTerm(e.target); }
+}, true);
+addEventListener("scroll", e => { if (!gpop.hidden && !gpop.contains(e.target)) hideTerm(); }, true);
+addEventListener("resize", () => { if (!gpop.hidden) hideTerm(); });
+
+let glState = { q: "", c: -1 };
+function glossary(focus) {
+  if (focus != null) glState = { q: "", c: -1 };
+  $("#view").innerHTML = `
+    <section class="card" style="padding:14px 16px;margin-top:14px">
+      <h2 style="margin:0 0 4px;font-size:19px">📘 واژه‌نامه</h2>
+      <p style="margin:0">معنی ساده واژه‌های سخت رساله. در متن مسائل، زیر این واژه‌ها خط‌چین است؛ موس را رویش نگه دار یا لمسش کن تا معنایش را ببینی.</p>
+      <p class="gl-note">این توضیح‌ها برای فهم بهتر نوشته شده‌اند و جای متن رساله را نمی‌گیرند. هرجا خود رساله واژه را تعریف کرده، پیوندش آمده است.</p>
+    </section>
+    <div class="searchbox"><span class="ic">🔎</span><input id="gq" type="search" placeholder="جستجوی واژه، مثلاً: احتیاط" value="${esc(glState.q)}" autocomplete="off"></div>
+    <div class="chips">${[[-1, "همه"], ...APP.glossCats.map((c, i) => [i, c])].filter(([i]) => i < 0 || GL.some(g => g.c === i))
+      .map(([i, c]) => `<button data-gc="${i}" aria-pressed="${glState.c === i}">${esc(c)}</button>`).join("")}</div>
+    <div id="glist"></div>`;
+  const inp = $("#gq");
+  const run = () => {
+    glState.q = inp.value;
+    const q = glKey(inp.value);
+    let list = GL.filter(g => glState.c < 0 || g.c === glState.c);
+    if (q) {
+      const score = g => g.keys.includes(q) ? 4 : g.keys.some(k => k.startsWith(q)) ? 3 : g.keys.some(k => k.includes(q)) ? 2 : glKey(g.d).startsWith(q) ? 1.5 : glKey(g.d).includes(q) ? 1 : 0;
+      list = list.map(g => [g, score(g)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    } else list = list.slice().sort((a, b) => a.t.localeCompare(b.t, "fa"));
+    $("#glist").innerHTML = `<p class="stat">${fa(list.length)} واژه</p>` + (list.length ? list.map(g => `<div class="card gl-card" id="gl-${g.i}">
+      <h3>${esc(g.t)}</h3>${g.v ? `<div class="alt">${esc(g.v.join("، "))}</div>` : ""}
+      <p>${esc(g.d)}</p>${g.r ? `<div class="acts">${glActs(g)}</div>` : ""}</div>`).join("")
+      : `<p class="stat">واژه‌ای پیدا نشد. اگر واژه‌ای سخت بود و اینجا نبود، از معلمت بپرس.</p>`);
+  };
+  let timer; inp.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 120); };
+  $$("[data-gc]").forEach(b => b.onclick = () => { glState.c = +b.dataset.gc; glossary(); });
+  run();
+  const el = focus != null && document.getElementById("gl-" + focus);
+  if (el) { el.scrollIntoView({ block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); }
+  else scrollTo(0, 0);
+}
+/* اگر عبارت جستجو خودش یک واژه واژه‌نامه باشد، معنایش بالای نتایج می‌آید */
+function glHitHTML(q) {
+  const k = glKey(q), g = k && GL.find(g => g.keys.includes(k));
+  return g ? `<button class="card gl-hit" data-glall="${g.i}"><b>📘 ${esc(g.t)}:</b> ${esc(g.d)}</button>` : "";
+}
+
+/* پنجره جزئیات: وسط صفحه، با «قبلی/بعدی»، کشیدن انگشت و کلیدهای جهت */
+function openSheet(list, index = 0, used = null) {
+  $(".sheet-bg")?.remove();
+  let i = index;
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-top"><span class="grow" id="shCount"></span><button class="icon-btn" id="shClose" aria-label="بستن">✕</button></div>
+    <div class="sheet-body" id="shBody"></div>
+    <div class="sheet-nav"><button id="shPrev">› قبلی</button><button id="shNext">بعدی ‹</button></div></div>`;
+  document.body.appendChild(bg);
+  const body = bg.querySelector("#shBody");
+  const render = dir => {
+    body.innerHTML = itemHTML(list[i], { used });
+    body.scrollTop = 0;
+    if (dir) { body.classList.remove("slide-next", "slide-prev"); void body.offsetWidth; body.classList.add(dir > 0 ? "slide-next" : "slide-prev"); }
+    bg.querySelector("#shCount").textContent = list.length > 1 ? `${fa(i + 1)} از ${fa(list.length)}` : "";
+    bg.querySelector("#shPrev").disabled = i === 0;
+    bg.querySelector("#shNext").disabled = i === list.length - 1;
+  };
+  const move = d => { const j = i + d; if (j < 0 || j >= list.length) return; i = j; render(d); };
+  const close = () => { bg.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = e => {
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") move(1);   // راست‌به‌چپ: بعدی سمت چپ است
+    else if (e.key === "ArrowRight") move(-1);
+  };
+  document.addEventListener("keydown", onKey);
+  bg.onclick = e => { if (e.target === bg) close(); };
+  bg.querySelector("#shClose").onclick = close;
+  bg.querySelector("#shPrev").onclick = () => move(-1);
+  bg.querySelector("#shNext").onclick = () => move(1);
+  let sx = null, sy = null;
+  body.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  body.addEventListener("touchend", e => {
+    if (sx == null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 60) move(dx > 0 ? 1 : -1);  // مثل ورق زدن کتاب فارسی
+    sx = null;
+  });
+  render(0);
+}
+
+/* ================= مسیریابی ================= */
+let current = { tab: "home" };
+function go(tab, arg) {
+  current = { tab, arg };
+  const navTab = ["lesson", "quiz", "cert", "about"].includes(tab) ? (tab === "cert" ? "score" : tab === "about" ? "" : "home") : tab;
+  $$("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === navTab ? "page" : "false"));
+  ({ home, lesson, quiz, browse, searchPage, score, cert, about, glossary, videos })[tab === "search" ? "searchPage" : tab](arg);
+}
+$$("nav.tabs button").forEach(b => b.onclick = () => go(b.dataset.tab));
+
+/* ================= درس‌ها (خانه) ================= */
+const readCount = L => L.items.filter(u => state.read[u]).length;
+const unlocked = i => state.unlockAll || i === 0 || passed(APP.lessons[i - 1]);
+function overall() {
+  let s = 0;
+  APP.lessons.forEach(L => { s += .5 * readCount(L) / L.items.length + (passed(L) ? .5 : 0); });
+  return Math.round(100 * s / APP.lessons.length);
+}
+function motto(p) {
+  const N = NAME();
+  if (p === 0) return `${N}، بسم‌الله؛ از درس اول شروع کن!`;
+  if (p < 30) return `شروع خوبی بود ${N}؛ ادامه بده!`;
+  if (p < 60) return `${N}، خیلی خوب پیشرفت کردی 👏`;
+  if (p < 100) return `${N}، بیش از نیمه راه را آمده‌ای؛ چیزی نمانده!`;
+  return `تبریک ${N}! همه درس‌ها را گذراندی 🏆`;
+}
+function home() {
+  const p = overall(), done = APP.lessons.filter(passed).length;
+  const next = APP.lessons.findIndex(L => !passed(L));
+  $("#view").innerHTML = `
+    <section class="card hero">
+      <div class="ring" style="--p:${p}"><span>${fa(p)}٪</span></div>
+      <div style="flex:1"><h1>سلام ${esc(NAME())}! ${SPR ? "" : "👋"}</h1>
+        <p>${fa(done)} از ${fa(APP.lessons.length)} درس قبول شده · سطح ${fa(levelOf(state.points))}</p>
+        <p class="motto">${motto(p)}</p></div>
+      ${spr(p >= 100 ? "trophy" : "avatar", 76)}
+    </section>
+    ${next >= 0 ? `<button class="card continue" id="cont"><span class="num">${fa(next + 1)}</span>
+      <span style="flex:1"><small>ادامه بده</small><br><b>${esc(APP.lessons[next].title)}</b></span><span>‹</span></button>` : ""}
+    ${reviewCardHTML()}
+    ${canInstall() && !state.installLater ? `<div class="card review-card" id="instCard"><span class="ic">📲</span>
+      <span><b>برنامه را روی گوشی نصب کن</b><small>با یک لمس باز می‌شود و بدون اینترنت هم کار می‌کند.</small></span>
+      <button class="small-btn" id="instBtn">نصب</button><button class="small-btn ghost" id="instLater">بعداً</button></div>` : ""}
+    ${allPassed() ? `<button class="card continue" id="certBtn"><span class="num">🎓</span>
+      <span style="flex:1"><small>تبریک! دوره تمام شد</small><br><b>گواهی پایان دوره</b></span><span>‹</span></button>` : ""}
+    ${APP.lessons.some(L => L.part) ? "" : `<div class="section-title">درس‌ها</div>`}
+    <div class="lessons">${APP.lessons.map((L, i) => {
+      const r = readCount(L), q = state.quiz[L.id];
+      const head = L.part && L.part !== APP.lessons[i - 1]?.part ? (() => {
+        const ps = APP.lessons.filter(x => x.part === L.part);
+        return `<div class="section-title">${esc(L.part)} <small style="font-weight:400">· ${fa(ps.filter(passed).length)} از ${fa(ps.length)} درس</small></div>`;
+      })() : "";
+      return `${head}<button class="card lesson ${passed(L) ? "passed" : ""}" data-i="${i}" ${unlocked(i) ? "" : "disabled"}>
+        <span class="num">${passed(L) ? "✓" : fa(i + 1)}</span>${spr(L.img, 44)}
+        <span class="info"><b>${esc(L.title)}</b>
+          <small>${fa(L.items.length)} مورد · ${fa(r)} خوانده شده${q ? ` · بهترین نمره ${fa(q.best)}٪` : ""}${!unlocked(i) ? " · قفل" : ""}</small>
+          <div class="bar"><i style="width:${100 * r / L.items.length}%"></i></div></span>
+        ${starsHTML(q ? starsFor(q.best) : 0)}</button>`;
+    }).join("")}</div>
+    <footer class="src">
+      <a href="#" id="aboutLink">درباره برنامه</a><br>
+      <label><input type="checkbox" id="unlockAll" ${state.unlockAll ? "checked" : ""}> همه درس‌ها باز باشد (پیش‌نمایش)</label>
+      · <a href="#" id="resetAll">پاک کردن پیشرفت</a>
+    </footer>`;
+  $$(".lesson").forEach(b => b.onclick = () => go("lesson", +b.dataset.i));
+  $("#cont")?.addEventListener("click", () => go("lesson", next));
+  $("#aboutLink").onclick = e => { e.preventDefault(); go("about"); };
+  $("#rv")?.addEventListener("click", () => go("quiz", "review"));
+  $("#certBtn")?.addEventListener("click", () => go("cert"));
+  $("#instBtn")?.addEventListener("click", doInstall);
+  $("#instLater")?.addEventListener("click", () => { state.installLater = true; save(); $("#instCard").remove(); });
+  $("#unlockAll").onchange = e => { state.unlockAll = e.target.checked; save(); home(); };
+  $("#resetAll").onclick = e => {
+    e.preventDefault();
+    if (confirm("همه پیشرفت، امتیازها و نشان‌های این دستگاه پاک شود؟\n(اگر می‌خواهی بعداً برگردانی، اول از صفحه «امتیازها» پشتیبان بگیر.)")) {
+      Object.assign(state, { read: {}, readPts: {}, seen: {}, seenPts: {}, quiz: {}, points: 0, streak: { last: null, count: 0 }, badgeTier: {}, searches: 0, bm: {},
+        stats: { correct: 0, perfects: 0, bestStreak: 0, reviewed: 0, mastered: 0 }, firstPassGiven: {}, review: {}, certDate: null });
+      save(); updateHeader(); home();
+    }
+  };
+  scrollTo(0, 0);
+}
+
+function reviewCardHTML() {
+  const all = reviewIds().length, due = dueIds().length;
+  if (!all) return "";
+  return `<div class="card review-card">${spr("review", 52) || `<span class="ic">🔁</span>`}
+    <span><b>مرور هوشمند</b><small>${due ? `${fa(due)} سؤال برای مرور امروز` : `${fa(all)} سؤال در صف · نوبت بعدی ${dayWord(nextDue())}`}</small></span>
+    <button class="small-btn ${due ? "" : "ghost"}" id="rv">${due ? "شروع مرور" : "مرور زودتر"}</button></div>`;
+}
+
+/* ================= صفحه درس ================= */
+function lesson(i, keepScroll) {
+  const L = APP.lessons[i], r = readCount(L), all = r === L.items.length;
+  const y = scrollY;
+  $("#view").innerHTML = `
+    <section class="card lesson-head">${spr(L.img, 64)}<h2>درس ${fa(i + 1)}: ${esc(L.title)}</h2>
+      <p>${fa(L.items.length)} مورد · ${fa(r)} خوانده شده · هر مورد ${fa(5)} امتیاز</p>
+      <div class="bar"><i style="width:${100 * r / L.items.length}%"></i></div></section>
+    ${(() => { const ks = [...new Set(L.items.flatMap(u => ITEMS.get(u).v || []))];
+      return ks.length ? `<div class="section-title">🎬 ویدئوهای آموزشی این درس</div>${vidCards(ks)}
+        <p class="hint">موشن‌گرافیک‌های دفتر آیت‌الله العظمی مکارم شیرازی در video.makarem.ir (برای دیدن، اینترنت لازم است)</p>` : ""; })()}
+    <div class="items">${L.items.map(u => itemHTML(ITEMS.get(u))).join("")}</div>
+    <button class="primary" id="startQuiz" ${all ? "" : "disabled"}>شروع آزمون درس</button>
+    <div class="hint">${all ? `برای قبولی دست‌کم ${fa(APP.pass)}٪ پاسخ درست لازم است. هر پاسخ درست ${fa(10)} امتیاز.` : "بعد از خواندن همه موارد، آزمون باز می‌شود."}</div>`;
+  $("#startQuiz").onclick = () => go("quiz", i);
+  scrollTo(0, keepScroll ? y : 0);
+}
+function afterLessonRead(u, firstNow) {
+  const i = current.arg, L = APP.lessons[i];
+  if (firstNow && readCount(L) === L.items.length) { toast("✨", `${NAME()}، همه موارد این درس را خواندی!`, "حالا آزمونش را بده"); fx("confetti"); }
+  lesson(i, true);
+}
+
+/* ================= آزمون =================
+   سؤال‌ها فهمی و موقعیتی‌اند و هر کدام به یک مسئله وصل است.
+   بعد از هر پاسخ، متن عین همان مسئله به‌عنوان دلیل نشان داده می‌شود. */
+const PRAISE = ["آفرین!", "درسته! 👌", "عالی!", "دقیقاً همین!", "خوب فهمیدی!"];
+function quiz(i) {
+  const isReview = i === "review";
+  const L = isReview ? { id: "review", title: "مرور هوشمند" } : APP.lessons[i];
+  let qs;
+  if (isReview) {
+    const ids = dueIds().length ? dueIds() : reviewIds();   // اگر امروز نوبتی نیست، مرور زودتر
+    if (!ids.length) return go("home");
+    qs = shuffle(ids).slice(0, 10).map(id => QBYID.get(id));
+  } else {
+    const bank = APP.questions.filter(q => q.lesson === L.id);
+    if (!bank.length) { alert("هنوز برای این درس سؤالی نوشته نشده است."); return go("lesson", i); }
+    qs = shuffle(bank).slice(0, APP.quizSize);
+  }
+  qs = qs.map(q => ({ ...q, opts: shuffle(q.o.map((t, k) => ({ t, ok: k === q.a }))) }));
+  const per = isReview ? 5 : 10;
+  let k = 0, right = 0, combo = 0, gained = 0, wrongs = 0, masteredNow = 0;
+  function show() {
+    const q = qs[k];
+    const box = isReview && state.review[q.id] ? state.review[q.id].box : 0;
+    $("#view").innerHTML = `<section class="card quiz">
+      ${k === 0 ? spr(isReview ? "review" : "think", 64, "think") : ""}
+      <div class="meta"><span>${isReview ? "🔁 مرور هوشمند" : `آزمون «${esc(L.title)}»`}</span><span>سؤال ${fa(k + 1)} از ${fa(qs.length)}</span></div>
+      <div class="bar"><i style="width:${100 * k / qs.length}%"></i></div>
+      ${isReview ? `<div class="hint" style="text-align:right">از درس «${esc(APP.lessons.find(x => x.id === q.lesson)?.title || "")}» · مرحله ${fa(box)} از ${fa(GAPS.length)}
+        <div class="boxes">${GAPS.map((_, j) => `<i class="${j < box ? "on" : ""}"></i>`).join("")}</div></div>` : ""}
+      <div class="q">${esc(q.q)}</div>
+      <div class="opts">${q.opts.map((o, j) => `<button class="opt" data-j="${j}">${esc(o.t)}</button>`).join("")}</div>
+      <div id="fb"></div></section>`;
+    $$(".opt").forEach(b => b.onclick = e => {
+      const o = q.opts[+b.dataset.j];
+      $$(".opt").forEach(x => { x.disabled = true; if (q.opts[+x.dataset.j].ok) x.classList.add("right"); });
+      let note = "";
+      if (o.ok) {
+        right++; combo++; gained += per; state.stats.correct++; addPoints(per, e.clientX, e.clientY - 20);
+        if (reviewRight(q.id)) { masteredNow++; note = "🎯 این سؤال را کاملاً یاد گرفتی و از مرور بیرون رفت."; }
+        else if (state.review[q.id]) note = `🔁 مرور بعدی: ${dayWord(state.review[q.id].due)}`;
+      } else {
+        combo = 0; wrongs++; b.classList.add("wrong", "shake");
+        reviewWrong(q.id); note = "🔁 این سؤال به «مرور هوشمند» رفت و فردا دوباره می‌آید.";
+      }
+      if (isReview) state.stats.reviewed++;
+      save();
+      const srcs = q.s.map(u => ITEMS.get(u)).filter(Boolean);
+      $("#fb").innerHTML = `<div class="explain">
+        <div class="head ${o.ok ? "ok" : "bad"}">${o.ok ? (Math.random() < .4 ? `آفرین ${NAME()}!` : pick(PRAISE)) : "پاسخ درست سبز شده است."}
+          ${o.ok && combo >= 2 ? `<span class="combo"> · ${fa(combo)} تا پشت سر هم 🔥</span>` : ""}</div>
+        ${note ? `<div class="hint" style="text-align:right;margin:4px 0 8px">${note}</div>` : ""}
+        ${srcs.map(it => `<div class="src">دلیل — ${it.src === "r" ? `رساله، مسئله ${faN(it.n[0])}` : `استفتاء: ${esc(it.t)}`}</div>
+          <blockquote>${esc(it.src === "r" ? it.x : (it.a ? it.q + "\nپاسخ: " + it.a : it.q))}</blockquote>`).join("")}
+      </div>
+      <button class="primary" id="next">${k + 1 < qs.length ? "سؤال بعد" : "دیدن نتیجه"}</button>`;
+      $("#next").onclick = () => { k++; k < qs.length ? show() : (isReview ? reviewResult() : result()); };
+      $("#next").scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+    });
+    scrollTo(0, 0);
+  }
+  function reviewResult() {
+    touchStreak(); checkBadges();
+    const pct = Math.round(100 * right / qs.length), N = NAME(), left = reviewIds().length, nd = nextDue();
+    const msg = pct === 100 ? `${N}، همه را درست جواب دادی! حافظه‌ات عالی است 🌟`
+      : pct >= 70 ? `آفرین ${N}! مرور خوبی بود 👏` : `${N}، اشکالی ندارد؛ همین مرورهاست که مسئله را در ذهن نگه می‌دارد`;
+    $("#view").innerHTML = `<section class="card result ${pct >= 70 ? "pass" : "fail"}">
+      ${spr(pct >= 70 ? "trophy" : "cheer", 110) || `<div class="stars-big"><span class="on" style="animation-delay:.25s">🔁</span></div>`}
+      <div class="big">${fa(right)} از ${fa(qs.length)}</div>
+      <div class="msg">${msg}</div>
+      ${masteredNow ? `<p class="sub">🎯 ${fa(masteredNow)} سؤال کاملاً یاد گرفته شد</p>` : ""}
+      <p class="sub">${left ? `${fa(left)} سؤال در صف مرور · نوبت بعدی: ${dayWord(nd)}` : "صف مرور خالی شد 🎉"}</p>
+      <div class="gain">⭐ +${fa(gained)} امتیاز</div>
+      <div class="row"><button class="primary" id="go">صفحه اصلی</button></div></section>`;
+    $("#go").onclick = () => go("home");
+    if (pct >= 70) fx("confetti");
+    scrollTo(0, 0);
+  }
+  function result() {
+    touchStreak();
+    const pct = Math.round(100 * right / qs.length), ok = pct >= APP.pass;
+    const prev = state.quiz[L.id] || { best: 0, attempts: 0, passed: false, last: null };
+    const record = prev.attempts > 0 && pct > prev.best;
+    const better = prev.last != null && pct > prev.last;
+    let bonus = 0;
+    if (ok && !state.firstPassGiven[L.id]) { bonus += 50; state.firstPassGiven[L.id] = true; }
+    if (pct === 100 && prev.best < 100) bonus += 30;
+    if (pct === 100) state.stats.perfects++;
+    state.quiz[L.id] = { best: Math.max(prev.best, pct), attempts: prev.attempts + 1, passed: prev.passed || ok, last: pct };
+    const graduated = allPassed() && !state.certDate;
+    if (graduated) state.certDate = today();
+    save();
+    if (bonus) addPoints(bonus);
+    checkBadges();
+    const stars = starsFor(pct), N = NAME();
+    const msg = graduated ? `تبریک ${N}! همه درس‌ها را گذراندی؛ گواهی پایان دوره‌ات آماده است 🎓`
+      : pct === 100 ? `بی‌نقص، ${N}! همه را درست جواب دادی 🌟`
+      : record ? `${N}، رکورد جدید! بهترین نمره‌ات شد ${fa(pct)}٪ 🎉`
+      : better ? `${N}، امروز نمره بهتری گرفتی؛ آفرین! 👏`
+      : ok ? pick([`آفرین ${N}! این درس را با موفقیت گذراندی`, `عالی بود ${N}؛ همین‌طور ادامه بده`, `${N}، خیلی خوب پیشرفت کردی`])
+      : pick([`${N}، نزدیک بودی! یک بار دیگر مرور کن`, `اشکالی ندارد ${N}؛ با یک مرور دوباره حتماً قبول می‌شوی`]);
+    $("#view").innerHTML = `<section class="card result ${ok ? "pass" : "fail"}">
+      ${spr(graduated ? "certificate" : ok ? "trophy" : "cheer", 110)}
+      <div class="stars-big">${[0, 1, 2].map(s => `<span class="${s < stars ? "on" : ""}" style="animation-delay:${.25 + s * .3}s">★</span>`).join("")}</div>
+      <div class="big">${fa(pct)}٪</div>
+      <div class="msg">${msg}</div>
+      <p class="sub">${fa(right)} پاسخ درست از ${fa(qs.length)} سؤال${ok ? "" : ` · برای قبولی ${fa(APP.pass)}٪ لازم است`}</p>
+      ${wrongs ? `<p class="sub">🔁 ${fa(wrongs)} سؤالی که غلط جواب دادی به «مرور هوشمند» رفت تا فردا دوباره ببینی.</p>` : ""}
+      <div class="gain">⭐ +${fa(gained + bonus)} امتیاز${bonus ? ` (${fa(bonus)} جایزه)` : ""}</div>
+      ${graduated ? `<button class="primary" id="cert" style="margin-top:12px">🎓 دیدن گواهی پایان دوره</button>` : ""}
+      <div class="row"><button class="primary ghost" id="again">${ok ? "آزمون دوباره" : "مرور درس"}</button>
+        <button class="primary" id="go">${ok && i + 1 < APP.lessons.length ? "درس بعد" : ok ? "صفحه اصلی" : "آزمون دوباره"}</button></div></section>`;
+    $("#again").onclick = () => ok ? go("quiz", i) : go("lesson", i);
+    $("#go").onclick = () => ok ? (i + 1 < APP.lessons.length ? go("lesson", i + 1) : go("home")) : go("quiz", i);
+    $("#cert")?.addEventListener("click", () => go("cert"));
+    if (graduated) { fx("stars"); setTimeout(() => fx("confetti"), 500); setTimeout(() => fx("confetti"), 1400); }
+    else if (pct === 100) { fx("stars"); setTimeout(() => fx("confetti"), 400); }
+    else if (ok) fx("confetti");
+    scrollTo(0, 0);
+  }
+  show();
+}
+
+/* ================= همه مسائل (فهرست موضوعی) ================= */
+let browseState = { src: "r", path: [], lvl: "all" };
+const flags = it => `${state.bm[it.u] ? `<span class="flag" title="ذخیره‌شده">🔖</span>` : ""}${state.read[it.u] ? `<span class="flag" title="خوانده‌شده">✓</span>` : ""}`;
+const rowHTML = it => `<button data-u="${it.u}">
+  <span class="grow">${esc(stripNum(it.t))}<small>${it.src === "r" ? `رساله · مسئله ${faN(it.n[0] || "")}` : "استفتاء"} · ${esc(it.path.slice(-2).map(stripNum).join(" › "))}</small></span>
+  ${flags(it)}${LEVEL[it.l] ? `<span class="lvl ${it.l}">${LEVEL[it.l]}</span>` : ""}</button>`;
+function saved() {
+  const list = Object.entries(state.bm).sort((a, b) => b[1] - a[1]).map(([u]) => ITEMS.get(u)).filter(Boolean);
+  $("#view").innerHTML = `${segHTML()}
+    ${list.length ? `<div class="section-title">${fa(list.length)} حکم ذخیره‌شده</div><div class="card list">${list.map(rowHTML).join("")}</div>`
+      : `<p class="stat">هنوز حکمی ذخیره نکرده‌ای. در درس‌ها، فهرست یا نتایج جستجو، دکمه «🔖 ذخیره» را بزن تا اینجا جمع شود.</p>`}`;
+  bindSeg();
+  $$(".list [data-u]").forEach((b, k) => b.onclick = () => openSheet(list, k));
+}
+const segHTML = () => `<div class="seg">${[["r", "رساله"], ["e", "استفتائات"], ["bm", `🔖 ذخیره‌شده‌ها (${fa(bmTotal())})`]]
+  .map(([v, t]) => `<button data-src="${v}" aria-pressed="${browseState.src === v}">${t}</button>`).join("")}</div>`;
+function bindSeg() { $$("[data-src]").forEach(b => b.onclick = () => { browseState = { ...browseState, src: b.dataset.src, path: [] }; browse(); }); }
+function browse() {
+  const B = browseState;
+  if (B.src === "bm") return saved();
+  const pool = APP.items.filter(it => it.src === B.src && (B.lvl === "all" || it.l === B.lvl));
+  const under = pool.filter(it => B.path.every((seg, k) => it.path[k] === seg));
+  const here = under.filter(it => it.path.length === B.path.length);
+  const kids = new Map();
+  under.forEach(it => { if (it.path.length > B.path.length) { const s = it.path[B.path.length]; kids.set(s, (kids.get(s) || 0) + 1); } });
+  $("#view").innerHTML = `${segHTML()}
+    <div class="chips">${[["all", "همه سطح‌ها"], ["e", "ضروری"], ["i", "مهم"], ["u", "لازم"]].map(([v, t]) => `<button data-lvl="${v}" aria-pressed="${B.lvl === v}">${t}</button>`).join("")}</div>
+    <div class="crumbs"><button data-depth="0">${B.src === "r" ? "رساله" : "استفتائات"}</button>
+      ${B.path.map((s, k) => `<span>›</span><button data-depth="${k + 1}">${esc(stripNum(s))}</button>`).join("")}</div>
+    ${under.length > 1 ? `<button class="card readall-big" id="readAll"><span style="font-size:22px">📖</span><span style="flex:1">خواندن پشت‌سرهم همه ${B.path.length ? `«${esc(stripNum(B.path[B.path.length - 1]))}»` : (B.src === "r" ? "رساله" : "استفتائات")}
+      <small>${fa(under.length)} مورد به ترتیب، همراه همه زیربخش‌ها؛ با «بعدی» ورق بزن</small></span><span>‹</span></button>` : ""}
+    ${kids.size ? `<div class="card list">${[...kids].map(([s, n]) => `<div class="kidrow"><button data-kid="${esc(s)}"><span class="grow">${esc(stripNum(s))}</span><span class="count">${fa(n)}</span><span class="chev">‹</span></button>
+      <button class="readall" data-all="${esc(s)}" title="خواندن پشت‌سرهم همه این بخش">📖 همه</button></div>`).join("")}</div>` : ""}
+    ${here.length ? `<div class="section-title">${fa(here.length)} مورد</div><div class="card list">${here.map(rowHTML).join("")}</div>` : ""}
+    ${!kids.size && !here.length ? `<p class="stat">موردی پیدا نشد.</p>` : ""}`;
+  bindSeg();
+  $$("[data-lvl]").forEach(b => b.onclick = () => { browseState = { ...B, lvl: b.dataset.lvl }; browse(); });
+  $$("[data-depth]").forEach(b => b.onclick = () => { browseState = { ...B, path: B.path.slice(0, +b.dataset.depth) }; browse(); });
+  $$("[data-kid]").forEach(b => b.onclick = () => { browseState = { ...B, path: [...B.path, b.dataset.kid] }; browse(); scrollTo(0, 0); });
+  // ورق زدن در همه موارد زیر این بخش (به ترتیب خود رساله)، نه فقط همین سطح
+  $$(".list [data-u]").forEach(b => b.onclick = () => openSheet(under, under.findIndex(it => it.u === b.dataset.u)));
+  // باز کردن کل یک بخش (با همه زیربخش‌ها) و ورق زدن
+  $("#readAll")?.addEventListener("click", () => openSheet(under, 0));
+  $$("[data-all]").forEach(b => b.onclick = () => openSheet(under.filter(it => it.path[B.path.length] === b.dataset.all), 0));
+}
+
+/* ================= جستجو ================= */
+let searchState = { q: "", src: "all" };
+const SUGGEST = ["شک بین دو و سه", "مبطلات روزه", "غسل جنابت", "نشانه های بلوغ", "لاک ناخن وضو", "خون کمتر از درهم", "نماز مسافر"];
+function searchPage() {
+  $("#view").innerHTML = `
+    <div class="searchbox"><span class="ic">🔎</span><input id="q" type="search" placeholder="مثلاً: شک بین دو و سه، یا شماره مسئله" value="${esc(searchState.q)}" autocomplete="off"></div>
+    <div class="chips">${[["all", "همه"], ["r", "رساله"], ["e", "استفتائات"]].map(([v, t]) => `<button data-s="${v}" aria-pressed="${searchState.src === v}">${t}</button>`).join("")}</div>
+    <div id="sres"></div>`;
+  const inp = $("#q");
+  let timer, counted = false;
+  const run = () => {
+    const q = inp.value.trim(); searchState.q = q;
+    if (!q) {
+      $("#sres").innerHTML = `<div class="section-title">پیشنهاد</div><div class="chips">${SUGGEST.map(s => `<button data-sug="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+        <p class="stat">نکته: لازم نیست کلمات عین متن باشند؛ ی و ک عربی، نیم‌فاصله، غلط تایپی کوچک و مترادف‌هایی مثل «ادرار» و «بول» در نظر گرفته می‌شود.</p>`;
+      $$("[data-sug]").forEach(b => b.onclick = () => { inp.value = b.dataset.sug; run(); });
+      return;
+    }
+    const t0 = performance.now();
+    const { results, total, used } = search(q, searchState.src);
+    const ms = Math.round(performance.now() - t0);
+    if (!counted && q.length > 2) { counted = true; state.searches++; save(); checkBadges(); }
+    $("#sres").innerHTML = `${glHitHTML(q)}<p class="stat">${fa(total)} نتیجه${total > results.length ? ` (${fa(results.length)} مورد مرتبط‌تر)` : ""} · ${fa(ms)} میلی‌ثانیه</p>
+      ${results.length ? `<div class="card list">${results.map(({ it }) => `<button class="res" data-u="${it.u}">
+        <span class="meta">${LEVEL[it.l] ? `<span class="lvl ${it.l}">${LEVEL[it.l]}</span>` : ""}${flags(it)}<span>${it.src === "r" ? `رساله · مسئله ${faN(it.n[0] || "")}` : "استفتاء"}</span><span>· ${esc(it.path.slice(-2).map(stripNum).join(" › "))}</span></span>
+        <b>${markHTML(stripNum(it.t), used)}</b><div class="snip">${snippet(bodyOf(it), used)}</div></button>`).join("")}</div>`
+        : `<p class="stat">چیزی پیدا نشد. کلمه دیگری امتحان کنید.</p>`}`;
+    const list = results.map(r => r.it);
+    $$(".res").forEach((b, k) => b.onclick = () => openSheet(list, k, used));
+  };
+  inp.oninput = () => { clearTimeout(timer); timer = setTimeout(run, 180); };
+  $$("[data-s]").forEach(b => b.onclick = () => { searchState.src = b.dataset.s; searchPage(); });
+  run();
+  if (!searchState.q) inp.focus();
+}
+
+/* ================= امتیازها ================= */
+function score() {
+  const lvl = levelOf(state.points), into = state.points % 200;
+  const live = state.streak.last === today() || state.streak.last === today(new Date(Date.now() - 864e5));
+  const tiersGot = BADGES.reduce((s, b) => s + badgeInfo(b).tier, 0), tiersAll = BADGES.reduce((s, b) => s + b.tiers.length, 0);
+  $("#view").innerHTML = `
+    <section class="card score-hero">
+      <div class="name-row"><b style="font-size:18px">${esc(NAME())}</b><button id="editName">✏️ تغییر نام</button></div>
+      <div class="pts">⭐ ${fa(state.points)}</div>
+      <b>سطح ${fa(lvl)}</b><div class="bar"><i style="width:${into / 2}%"></i></div>
+      <p class="hint">${fa(200 - into)} امتیاز تا سطح ${fa(lvl + 1)}</p></section>
+    <div class="grid3">
+      <div class="card"><b>${fa(starsTotal())}/${fa(nL * 3)}</b><small>ستاره</small></div>
+      <div class="card"><b>🔥 ${fa(live ? state.streak.count : 0)}</b><small>روز پیاپی</small></div>
+      <div class="card"><b>${fa(readTotal())}</b><small>مسئله خوانده</small></div>
+    </div>
+    <div class="section-title">نشان‌ها · ${fa(tiersGot)} از ${fa(tiersAll)} سطح</div>
+    <div class="badges">${BADGES.map(b => {
+      const s = badgeInfo(b), k = s.tier / b.tiers.length;
+      return `<div class="card badge">
+        <div class="bring ${s.max ? "max" : ""}" style="--p:${s.pct}"><span><i style="font-style:normal;opacity:${.3 + .7 * k};filter:grayscale(${1 - k})">${b.icon}</i></span></div>
+        <b>${b.title}</b>
+        <span class="tier ${s.tier ? "" : "none"}">${s.max ? "کامل ✓" : s.tier ? `سطح ${fa(s.tier)} از ${fa(b.tiers.length)}` : "هنوز نه"}</span>
+        <small>${s.max ? `${fa(s.v)} ${b.unit}` : `${fa(s.v)} از ${fa(s.next)} ${b.unit}`}</small></div>`;
+    }).join("")}</div>
+    ${allPassed() ? `<button class="card continue" id="certBtn2"><span class="num">🎓</span><span style="flex:1"><b>گواهی پایان دوره</b><br><small>دیدن و چاپ</small></span><span>‹</span></button>`
+      : `<div class="card cert-locked"><span class="ic">🎓</span><span><b>گواهی پایان دوره</b><br><small class="hint">بعد از قبولی در همه درس‌ها (${fa(APP.lessons.filter(passed).length)} از ${fa(nL)}) با نام تو صادر می‌شود.</small></span></div>`}
+    <div class="section-title">نمره‌های درس‌ها</div>
+    <div class="card list">${APP.lessons.map((L, i) => { const q = state.quiz[L.id];
+      return `<button data-i="${i}"><span class="grow">${esc(L.title)}<small>${q ? `بهترین ${fa(q.best)}٪ · ${fa(q.attempts)} بار آزمون` : "هنوز آزمون نداده"}</small></span>${starsHTML(q ? starsFor(q.best) : 0)}</button>`; }).join("")}</div>
+    <p class="hint">راه‌های امتیاز گرفتن: خواندن هر مورد ${fa(5)} · دیدن هر ویدئو ${fa(5)} · هر پاسخ درست ${fa(10)} · اولین قبولی هر درس ${fa(50)} · آزمون بی‌نقص ${fa(30)}</p>
+    ${backupCardHTML()}`;
+  bindBackup();
+  $$(".list [data-i]").forEach(b => b.onclick = () => go("lesson", +b.dataset.i));
+  $("#editName").onclick = () => askName(true);
+  $("#certBtn2")?.addEventListener("click", () => go("cert"));
+}
+
+/* ================= گواهی پایان دوره ================= */
+function cert() {
+  if (!allPassed()) return go("score");
+  if (!state.certDate) { state.certDate = today(); save(); }
+  const avg = Math.round(APP.lessons.reduce((s, L) => s + state.quiz[L.id].best, 0) / nL);
+  let date = state.certDate;
+  try { date = new Date(state.certDate).toLocaleDateString("fa-IR", { year: "numeric", month: "long", day: "numeric" }); } catch (e) {}
+  $("#view").innerHTML = `
+    <div class="cert">
+      ${spr("certificate", 110) || `<div class="seal">🎓</div>`}
+      <h2>گواهی پایان دوره</h2>
+      <p>این گواهی با افتخار تقدیم می‌شود به</p>
+      <div class="who">${esc(NAME())}</div>
+      <p>که دوره «${esc(APP.title)}» (${esc(APP.subtitle)}) را با گذراندن ${fa(nL)} درس<br>و میانگین نمره <b>${fa(avg)}٪</b> با موفقیت به پایان رسانده است.</p>
+      <table>${APP.lessons.map((L, i) => `<tr><td>${fa(i + 1)}. ${esc(L.title)}</td><td>${fa(state.quiz[L.id].best)}٪</td><td>${starsHTML(starsFor(state.quiz[L.id].best))}</td></tr>`).join("")}</table>
+      <p style="margin-top:14px">ان‌شاءالله همیشه در انجام احکام الهی موفق باشی 🌷</p>
+      <div class="foot"><span>تاریخ: ${date}</span><span>⭐ ${fa(starsTotal())} ستاره از ${fa(nL * 3)}</span></div>
+      <div class="note">این گواهی را همین برنامه آموزشی صادر کرده و جنبه رسمی ندارد. متن احکام از makarem.ir است.</div>
+    </div>
+    <div class="row no-print" style="margin-top:14px"><button class="primary ghost" id="back">بازگشت</button><button class="primary" id="print">🖨️ چاپ یا ذخیره PDF</button></div>`;
+  $("#print").onclick = () => print();
+  $("#back").onclick = () => go("score");
+  scrollTo(0, 0);
+}
+
+/* ================= درباره ================= */
+function about() {
+  const nR = APP.items.filter(it => it.src === "r").length, nE = APP.items.length - nR;
+  $("#view").innerHTML = `<section class="card about">
+    ${spr("avatar", 90)}<h2>درباره برنامه</h2>
+    <p><b>${esc(APP.title)}</b> · ${esc(APP.subtitle)}<br>
+      آموزش قدم‌به‌قدم احکام ضروری برای نوجوانان تازه‌مکلف، با درس، آزمون، مرور هوشمند و جستجو در ${fa(nR)} مسئله رساله و ${fa(nE)} استفتاء.</p>
+    <h3>توضیح</h3>
+    <p>متن مسائل و استفتائات عیناً از پایگاه اطلاع‌رسانی دفتر آیت‌الله العظمی مکارم شیرازی (makarem.ir) است.<br>
+      سطح‌بندی (ضروری، مهم، لازم) و سؤال‌های آزمون پیشنهادی‌اند و از سوی دفتر معظم‌له نیستند.</p>
+    <h3>منابع</h3>
+    <p>رساله و استفتائات: <a href="https://makarem.ir/ahkam" target="_blank" rel="noopener">makarem.ir/ahkam</a><br>
+      ویدئوهای آموزشی (موشن‌گرافیک): <a href="https://video.makarem.ir/fa" target="_blank" rel="noopener">video.makarem.ir</a></p>
+    <h3>حریم خصوصی</h3>
+    <p>همه پیشرفت‌ها، نام و ذخیره‌ها فقط روی همین دستگاه نگه داشته می‌شود و به جایی فرستاده نمی‌شود.
+      برای انتقال به دستگاه دیگر، از صفحه «امتیازها» فایل پشتیبان بگیر.</p>
+    ${CFG.mode === "pwa" ? `<h3>نصب روی گوشی</h3><p>${isStandalone() ? "برنامه نصب شده است ✓"
+      : canInstall() ? `<button class="small-btn" id="instBtn2">📲 نصب برنامه</button>`
+      : "از منوی مرورگر، گزینه «نصب برنامه» یا «افزودن به صفحه اصلی» را بزن."}</p>` : ""}
+    ${CFG.genders.length > 1 ? (() => { const o = CFG.genders.find(x => x !== G);
+      return `<h3>نسخه برنامه</h3><p>الان نسخه ${GNAME[G]} باز است. پیشرفت هر نسخه جدا نگه داشته می‌شود.<br>
+        <button class="small-btn ghost" id="swG" data-g="${o}">رفتن به نسخه ${GNAME[o]}</button></p>`; })() : ""}
+    <div class="credit">توسعه یافته توسط «محمد مهدی مجیری»<small>التماس دعا</small></div>
+  </section>`;
+  $("#instBtn2")?.addEventListener("click", doInstall);
+  $("#swG")?.addEventListener("click", e => {
+    const o = e.target.dataset.g;
+    if (!confirm(`به نسخه ${GNAME[o]} برویم؟ (پیشرفت نسخه ${GNAME[G]} سر جایش می‌ماند.)`)) return;
+    const st = readJSON(stKey(o)) || {};
+    if (!st.name) st.name = state.name;
+    writeJSON(stKey(o), st); writeJSON(PKEY, { gender: o }); location.reload();
+  });
+  scrollTo(0, 0);
+}
+
+/* ================= خوش‌آمد: پرسیدن نام (فقط یک بار) ================= */
+function askName(editing = false) {
+  const bg = document.createElement("div"); bg.className = "sheet-bg";
+  bg.innerHTML = `<form class="card welcome" id="nameForm">
+    ${editing ? `<div class="wave">✏️</div>` : spr("wave", 120) || `<div class="wave">👋</div>`}
+    <h2>${editing ? "تغییر نام" : "سلام! خوش آمدی"}</h2>
+    <p>${editing ? "اسم جدیدت را بنویس." : `اینجا قدم‌به‌قدم احکام ${APP.subtitle === "نسخه دختران" ? "دختران" : "پسران"} تازه‌مکلف را یاد می‌گیری. اسمت چیه؟`}</p>
+    <input id="nameIn" maxlength="30" placeholder="اسم کوچکت" value="${esc(state.name || "")}" autocomplete="given-name" required>
+    <button class="primary" type="submit">${editing ? "ذخیره" : "شروع کنیم"}</button></form>`;
+  document.body.appendChild(bg);
+  const inp = bg.querySelector("#nameIn"); setTimeout(() => inp.focus(), 50);
+  bg.querySelector("#nameForm").onsubmit = e => {
+    e.preventDefault();
+    const n = inp.value.trim().replace(/\s+/g, " ");
+    if (!n) return inp.focus();
+    state.name = n; save(); bg.remove();
+    if (!editing) toast("🌱", `خوش آمدی ${n}!`, "از درس اول شروع کن");
+    go(current.tab === "score" ? "score" : "home");
+  };
+  if (editing) bg.onclick = e => { if (e.target === bg) bg.remove(); };
+}
+
+/* ================= صفحه شروع =================
+   فقط یک بار، هنگام باز شدن برنامه: خلاصه ستاره‌ها و نشان‌ها و یک پیام تشویقی. */
+function splash() {
+  const S = starsTotal(), N = NAME();
+  const tan = n => n === 1 ? "یک" : `${fa(n)} تا`;   // «یک نشان» / «۳ تا نشان»
+  const info = BADGES.map(b => ({ b, ...badgeInfo(b) }));
+  const done = info.filter(x => x.max).length, got = info.filter(x => x.tier && !x.max).length;
+  const near = info.filter(x => !x.max && x.pct >= 50);
+  const nearDone = near.filter(x => x.tier === x.b.tiers.length - 1).length, nearNew = near.filter(x => !x.tier).length;
+  let msg = S ? `${N}، تا حالا ${fa(S)} ستاره جمع کردی` : `${N}، هنوز ستاره‌ای جمع نکردی؛ اولین ستاره‌ها با اولین آزمون میان`;
+  if (done) msg += ` و ${tan(done)} نشان را کامل کردی`;
+  else if (got) msg += ` و ${tan(got)} نشان گرفتی`;
+  msg += ".";
+  if (nearDone) msg += ` یکم دیگه مونده تا ${tan(nearDone)} نشان دیگه را کامل کنی!`;
+  else if (nearNew) msg += ` یکم دیگه مونده تا ${tan(nearNew)} نشان تازه بگیری!`;
+  else if (near.length) msg += ` یکم دیگه مونده تا ${near.length === 1 ? "یکی" : fa(near.length) + " تا"} از نشان‌هات یک سطح بالاتر بره!`;
+  // نزدیک‌ترین نشان، با عدد دقیق
+  const best = info.filter(x => !x.max && x.v > 0 && x.b.id !== "graduate").sort((a, b) => b.pct - a.pct)[0];
+  const hint = best ? `فقط ${fa(best.next - best.v)} ${best.b.unit.replace(/\s*\(.*\)/, "")} دیگه تا ${best.tier ? `سطح ${fa(best.tier + 1)} نشان` : "نشان"} «${best.b.title}» ${best.b.icon}` : "";
+  const due = dueIds().length;
+  const live = state.streak.last === today() || state.streak.last === today(new Date(Date.now() - 864e5));
+  const bg = document.createElement("div"); bg.className = "splash";
+  bg.innerHTML = `<div class="card splash-card" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+    ${spr(S || done || got ? "cheer" : "wave", 110) || `<div class="wave">👋</div>`}
+    <h2 id="spTitle">سلام ${esc(N)}!</h2>
+    <div class="sp-stats">
+      <div><b>⭐ ${fa(S)}</b><small>از ${fa(nL * 3)} ستاره</small></div>
+      <div><b>🏅 ${fa(done + got)}</b><small>از ${fa(BADGES.length)} نشان</small></div>
+      <div><b>🔥 ${fa(live ? state.streak.count : 0)}</b><small>روز پیاپی</small></div>
+    </div>
+    <div class="sp-badges">${info.map(({ b, tier, max, pct }, k) => {
+      const f = tier / b.tiers.length;
+      return `<span class="sp-b ${max ? "max" : ""}" style="--p:${pct};animation-delay:${.15 + k * .06}s" title="${esc(b.title)}"><i style="opacity:${.3 + .7 * f};filter:grayscale(${1 - f})">${b.icon}</i></span>`;
+    }).join("")}</div>
+    <p class="sp-msg">${msg}</p>
+    ${hint ? `<p class="sp-hint">${hint}</p>` : ""}
+    ${due ? `<p class="sp-hint">🔁 ${fa(due)} سؤال برای مرور امروز منتظرته</p>` : ""}
+    ${(S || done || got) && (!state.lastBackup || state.lastBackup <= addDays(-14)) ? `<p class="sp-hint">💾 مدتی است پشتیبان نگرفته‌ای؛ از صفحه «امتیازها» یکی بگیر.</p>` : ""}
+    <p class="sp-ask">آماده‌ای شروع کنیم؟</p>
+    <button class="primary" id="spGo">بزن بریم 🚀</button></div>`;
+  document.body.appendChild(bg);
+  const btn = bg.querySelector("#spGo");
+  setTimeout(() => btn.focus(), 50);
+  if (S || done) setTimeout(() => fx("stars"), 400);
+  btn.onclick = () => {
+    bg.classList.add("out");
+    setTimeout(() => bg.remove(), reduced ? 0 : 280);
+  };
+}
+
+/* ================= شروع ================= */
+function applyTheme() { if (state.theme) document.documentElement.dataset.theme = state.theme; else delete document.documentElement.dataset.theme; }
+$("#aboutBtn").onclick = () => go("about");
+$("#themeBtn").onclick = () => {
+  const dark = state.theme ? state.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  state.theme = dark ? "light" : "dark"; save(); applyTheme();
+};
+$("#appTitle").textContent = APP.title;
+if (SPR) $(".brand").insertAdjacentHTML("beforebegin", spr("avatar", 36));
+$("#appSub").textContent = APP.subtitle;
+applyTheme(); updateHeader(); go("home");
+let restored = false;
+try { restored = !!sessionStorage.getItem("ahkam-restored"); sessionStorage.removeItem("ahkam-restored"); } catch (e) {}
+if (intro === "new") toast("🌱", `خوش آمدی ${NAME()}!`, "از درس اول شروع کن");
+else if (!state.name) askName(); else splash();
+if (restored) setTimeout(() => toast("💾", "پیشرفتت بازیابی شد", `${NAME()}، از همان‌جا که بودی ادامه بده`), 500);
+document.addEventListener("installable", () => { if (current.tab === "home") home(); else if (current.tab === "about") about(); });
+setTimeout(() => { if (!IDX) buildIndex(); }, 300);
+}
+
+start();
+</script>
+</body>
+</html>

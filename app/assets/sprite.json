@@ -1,0 +1,6 @@
+{
+ "_doc": "چیدمان تصویر چندخانه‌ای شخصیت. فایل‌ها: app/assets/sprite_male.webp و app/assets/sprite_female.webp (یا png/jpg). خانه‌ها از چپ به راست و از بالا به پایین شمرده می‌شوند.",
+ "cols": 4,
+ "rows": 3,
+ "cells": ["avatar", "wave", "read", "think", "wudu", "pray", "dua", "fasting", "trophy", "certificate", "review", "cheer"]
+}

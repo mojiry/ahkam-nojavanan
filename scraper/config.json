@@ -1,0 +1,26 @@
+{
+  "base_url": "https://makarem.ir",
+  "tree_url": "https://makarem.ir/ahkam/fa/home/resalehtree",
+  "page_url": "https://makarem.ir/ahkam/fa/home/treatise/{id}/x",
+  "all_chapters": true,
+  "chapters": [
+    "تقليد",
+    "آبها",
+    "أحکام تخلى",
+    "نجاسات",
+    "مطهّرات",
+    "احکام ظرفها",
+    "وضو",
+    "غسل",
+    "تيمم",
+    "نماز",
+    "روزه"
+  ],
+  "extra_node_ids": [19496, 26110, 19497],
+  "delay_seconds": 0.05,
+  "max_delay_seconds": 10,
+  "workers": 4,
+  "timeout_seconds": 30,
+  "retries": 3,
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AhkamStudyTool/1.0"
+}

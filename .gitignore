@@ -1,0 +1,28 @@
+# build output
+app/dist/
+site/
+
+# raw downloads and caches (rebuilt by scraper/fetch_*.py)
+data/cache/
+data/cache_estefta/
+data/*_raw*.json
+data/tree.json
+data/fiqh_tree.json
+data/*report*.txt
+data/*.log
+db/*.sqlite
+db/taxonomy.json
+db/build_report.txt
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# editors and local files
+.vscode/
+.idea/
+*.local.*
+.env
+.DS_Store
+Thumbs.db
