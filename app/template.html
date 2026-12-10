@@ -459,6 +459,7 @@ function restoreFrom(file, onErr) {
     if (hasProgress(cur) && !confirm(`پیشرفت فعلی نسخه ${GNAME[o.gender]} روی این دستگاه با پشتیبان «${o.name || "بی‌نام"}» (${o.date ? new Date(o.date).toLocaleDateString("fa-IR") : ""}) جایگزین شود؟`)) return;
     if (!writeJSON(stKey(o.gender), o.state)) throw new Error("ذخیره روی این دستگاه ممکن نشد.");
     writeJSON(PKEY, { gender: o.gender });
+    stat("restore", "بازیابی از پشتیبان");
     try { sessionStorage.setItem("ahkam-restored", "1"); } catch (e) {}
     location.reload();
   }).catch(e => onErr(e.message));
@@ -491,6 +492,52 @@ if (CFG.mode === "pwa" && "serviceWorker" in navigator) {
     d.querySelector("button").onclick = () => location.reload();
     document.body.appendChild(d);
   });
+}
+
+/* ================= آمار بی‌نام (فقط PWA، با GoatCounter) =================
+   فقط شمارش: باز شدن برنامه، نصب، شروع کاربر تازه (پسر/دختر)، قبولی درس‌ها، گواهی،
+   پشتیبان، و اولین بار دیدن هر بخش در هر بار اجرا. نام، پاسخ‌ها و پیشرفت هرگز فرستاده نمی‌شود.
+   اسکریپت شمارش (count.js) داخل خود برنامه است و چند ثانیه بعد از باز شدن، در پس‌زمینه بار می‌شود؛
+   اگر سرور آمار در دسترس نباشد، برنامه هیچ اثری نمی‌بیند. رویدادهای بدون اینترنت در صف (حداکثر ۵۰) می‌مانند.
+   روی localhost چیزی شمرده نمی‌شود (خود count.js). فایل‌های آفلاین تکی آمار ندارند. */
+const STATS = CFG.mode === "pwa" && !!CFG.stats;
+const SQ = "ahkam-stats-q";
+if (STATS) window.goatcounter = { no_onload: true };
+const gcReady = () => !!(window.goatcounter && window.goatcounter.count);
+function stat(path, title, event = true) {
+  if (!STATS) return;
+  const ev = { path, title: title || path, event };
+  if (navigator.onLine && gcReady()) { try { goatcounter.count(ev); return; } catch (e) {} }
+  const q = readJSON(SQ) || [];
+  if (q.length < 50) { q.push(ev); writeJSON(SQ, q); }
+}
+function flushStats() {
+  if (!STATS || !navigator.onLine || !gcReady()) return;
+  const q = readJSON(SQ) || [];
+  if (!q.length) return;
+  localStorage.removeItem(SQ);
+  q.forEach(ev => { try { goatcounter.count(ev); } catch (e) {} });
+}
+if (STATS) {
+  addEventListener("load", () => setTimeout(() => {
+    const sc = document.createElement("script");
+    sc.async = true; sc.src = CFG.stats.script; sc.dataset.goatcounter = CFG.stats.url;
+    sc.onload = flushStats;
+    document.head.appendChild(sc);
+  }, 3000));
+  addEventListener("online", flushStats);
+  addEventListener("appinstalled", () => stat("install", "نصب برنامه"));
+}
+function statLaunch() {
+  if (!STATS) return;
+  stat(location.pathname, "باز شدن برنامه", false);
+  if (isStandalone()) {
+    stat("open-installed", "باز شدن برنامه نصب‌شده");
+    if (isIOS && !localStorage.getItem("ahkam-ios-installed")) {   // آیفون رویداد نصب ندارد: اولین اجرای نصب‌شده
+      try { localStorage.setItem("ahkam-ios-installed", "1"); } catch (e) {}
+      stat("install-ios", "نصب برنامه (آیفون/آیپد)");
+    }
+  }
 }
 
 /* ================= ورود (بار اول) =================
@@ -528,6 +575,7 @@ function onboarding(fixedG) {
     const st = readJSON(stKey(g)) || {};
     st.name = n;
     writeJSON(stKey(g), st); writeJSON(PKEY, { gender: g });
+    stat("new-" + g, g === "male" ? "کاربر تازه: پسر" : "کاربر تازه: دختر");
     bg.remove(); launch(g, "new");
   };
   bg.querySelector("#obRestore").onclick = () => { err.textContent = ""; pickFile(f => restoreFrom(f, m => { err.textContent = m; })); };
@@ -549,6 +597,7 @@ async function launch(g, intro) {
 }
 
 function start() {
+  statLaunch();
   const one = CFG.genders.length === 1 ? CFG.genders[0] : null;
   const p = readJSON(PKEY) || {};
   const g = one || (CFG.genders.includes(p.gender) ? p.gender : null);
@@ -598,6 +647,7 @@ const NAME = () => state.name || "دوست من";
    روی گوشی می‌شود فایل را مستقیم به پیام‌رسان یا ایمیل فرستاد (منوی اشتراک گوشی). */
 function backupFile() {
   state.lastBackup = today(); save();
+  stat("backup", "گرفتن پشتیبان");
   const data = { type: BK_TYPE, v: 1, app: "احکام نوجوانان", gender: G, version: APP.id, name: state.name, date: new Date().toISOString(), state };
   const safe = (state.name || "").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 30);
   const fname = `ahkam-backup${safe ? "-" + safe : ""}-${today()}.json`;
@@ -1186,8 +1236,11 @@ function openSheet(list, index = 0, used = null) {
 
 /* ================= مسیریابی ================= */
 let current = { tab: "home" };
+const statTabs = new Set();
+const TAB_NAME = { home: "درس‌ها", browse: "همه مسائل", search: "جستجو", videos: "ویدئوها", glossary: "واژه‌ها", score: "امتیازها", lesson: "خواندن درس", quiz: "آزمون", cert: "گواهی", about: "درباره" };
 function go(tab, arg) {
   current = { tab, arg };
+  if (!statTabs.has(tab)) { statTabs.add(tab); stat("tab-" + tab, "بخش: " + (TAB_NAME[tab] || tab)); }
   const navTab = ["lesson", "quiz", "cert", "about"].includes(tab) ? (tab === "cert" ? "score" : tab === "about" ? "" : "home") : tab;
   $$("nav.tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.tab === navTab ? "page" : "false"));
   ({ home, lesson, quiz, browse, searchPage, score, cert, about, glossary, videos })[tab === "search" ? "searchPage" : tab](arg);
@@ -1382,12 +1435,16 @@ function quiz(i) {
     const record = prev.attempts > 0 && pct > prev.best;
     const better = prev.last != null && pct > prev.last;
     let bonus = 0;
-    if (ok && !state.firstPassGiven[L.id]) { bonus += 50; state.firstPassGiven[L.id] = true; }
+    if (ok && !state.firstPassGiven[L.id]) {
+      bonus += 50; state.firstPassGiven[L.id] = true;
+      const n = APP.lessons.indexOf(L) + 1;
+      stat(`pass-${G}-${String(n).padStart(2, "0")}`, `قبولی درس ${n} (${GNAME[G]}): ${L.title}`);
+    }
     if (pct === 100 && prev.best < 100) bonus += 30;
     if (pct === 100) state.stats.perfects++;
     state.quiz[L.id] = { best: Math.max(prev.best, pct), attempts: prev.attempts + 1, passed: prev.passed || ok, last: pct };
     const graduated = allPassed() && !state.certDate;
-    if (graduated) state.certDate = today();
+    if (graduated) { state.certDate = today(); stat("certificate-" + G, `گواهی پایان دوره (${GNAME[G]})`); }
     save();
     if (bonus) addPoints(bonus);
     checkBadges();
@@ -1580,6 +1637,8 @@ function about() {
       ویدئوهای آموزشی (موشن‌گرافیک): <a href="https://video.makarem.ir/fa" target="_blank" rel="noopener">video.makarem.ir</a></p>
     <h3>حریم خصوصی</h3>
     <p>همه پیشرفت‌ها، نام و ذخیره‌ها فقط روی همین دستگاه نگه داشته می‌شود و به جایی فرستاده نمی‌شود.
+      ${STATS ? `فقط آمار بی‌نام (مثل تعداد باز شدن و نصب برنامه و تعداد قبولی هر درس) با سرویس GoatCounter و بدون کوکی شمرده می‌شود؛
+      نام، پاسخ‌ها و هیچ چیزی که تو را مشخص کند فرستاده نمی‌شود.` : ""}
       برای انتقال به دستگاه دیگر، از صفحه «امتیازها» فایل پشتیبان بگیر.</p>
     ${CFG.mode === "pwa" ? `<h3>نصب روی گوشی</h3><p>${isStandalone() ? "برنامه نصب شده است ✓"
       : canInstall() ? `<button class="small-btn" id="instBtn2">📲 نصب برنامه</button>`
@@ -1595,7 +1654,8 @@ function about() {
     if (!confirm(`به نسخه ${GNAME[o]} برویم؟ (پیشرفت نسخه ${GNAME[G]} سر جایش می‌ماند.)`)) return;
     const st = readJSON(stKey(o)) || {};
     if (!st.name) st.name = state.name;
-    writeJSON(stKey(o), st); writeJSON(PKEY, { gender: o }); location.reload();
+    writeJSON(stKey(o), st); writeJSON(PKEY, { gender: o });
+    stat("switch-" + o, "رفتن به نسخه " + GNAME[o]); location.reload();
   });
   scrollTo(0, 0);
 }

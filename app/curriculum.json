@@ -1,5 +1,6 @@
 {
  "_doc": "برنامه کامل درسی (پیش‌نویس برای بازبینی). هر درس: شماره مسائل رساله و شناسه استفتاها؛ متن‌ها عیناً از db/ برداشته می‌شود.",
+ "stats": {"_doc": "آمار بی‌نام PWA با GoatCounter (برای هر برنامه یک سایت جدا). خالی بگذارید تا آمار خاموش شود.", "goatcounter": "https://ahkam.goatcounter.com/count"},
  "pass_percent": 70,
  "quiz_size": 6,
  "estefta_levels": [

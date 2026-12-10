@@ -102,7 +102,7 @@ def short_hash(b):
     return hashlib.sha256(b).hexdigest()[:10]
 
 
-def build_pwa(template, built, ids, out_rel):
+def build_pwa(template, built, ids, out_rel, stats):
     """پوشه PWA: index.html، داده هر نسخه، تصویرها، آیکون‌ها، manifest و سرویس‌ورکر.
     نام فایل‌های بزرگ (داده و تصویر) هَش محتوا را دارد؛ پس فقط وقتی عوض شوند دوباره بارگیری می‌شوند."""
     out = ROOT / out_rel
@@ -139,7 +139,12 @@ def build_pwa(template, built, ids, out_rel):
         f'<meta name="apple-mobile-web-app-title" content="{APP_NAME}">',
         '<meta name="apple-mobile-web-app-status-bar-style" content="default">',
     ])
-    cfg_js = {"mode": "pwa", "genders": genders, "ids": ids, "sprite": sprite_grid(),
+    # آمار بی‌نام (GoatCounter): اسکریپت شمارش داخل برنامه کپی می‌شود (app/assets/count.js، مجوز ISC)
+    stats_js = None
+    if stats.get("goatcounter") and (ASSETS / "count.js").exists():
+        shutil.copy2(ASSETS / "count.js", out / "count.js")
+        stats_js = {"url": stats["goatcounter"], "script": "count.js"}
+    cfg_js = {"mode": "pwa", "genders": genders, "ids": ids, "sprite": sprite_grid(), "stats": stats_js,
               "icon": "icons/icon-192.png" if "icons/icon-192.png" in icons else None, "data": data_urls}
     (out / "index.html").write_text(fill(template, cfg_js, None, sprite_css, head, APP_NAME), encoding="utf-8")
 
@@ -155,7 +160,7 @@ def build_pwa(template, built, ids, out_rel):
     }
     (out / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    core = ["./", "index.html", "manifest.webmanifest"] + icons
+    core = ["./", "index.html", "manifest.webmanifest"] + icons + (["count.js"] if stats_js else [])
     version = short_hash("".join(sorted(core + immutable)).encode() + (out / "index.html").read_bytes())
     sw = (ROOT / "app" / "sw_template.js").read_text(encoding="utf-8")
     sw = sw.replace("__VERSION__", version).replace("__CORE__", js(core)).replace("__IMMUTABLE__", js(immutable))
@@ -335,7 +340,7 @@ def main():
             print("  هشدار:", w)
 
     # ---- خروجی ۲: PWA یکپارچه (هر دو نسخه در یک برنامه)
-    build_pwa(template, built, ids, cfg.get("pwa_output", "app/dist/pwa"))
+    build_pwa(template, built, ids, cfg.get("pwa_output", "app/dist/pwa"), cfg.get("stats") or {})
 
 
 if __name__ == "__main__":
